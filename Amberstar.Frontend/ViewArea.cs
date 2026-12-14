@@ -1,19 +1,23 @@
+using Amberstar.Game;
+
 namespace Amberstar.Frontend;
 
 /// <summary>
 /// The part of a window which shows the game. The aspect ratio of the game stays
-/// the same, so there are black bars if the window has another one.
+/// the same, so there are black bars if the window has another one. With the
+/// classic aspect ratio (4:3) the 200 rows of the game are shown 240 rows high.
 /// </summary>
 public readonly record struct ViewArea(int X, int Y, int Width, int Height)
 {
 	const int VirtualWidth = 320;
 	const int VirtualHeight = 200;
 
-	public static ViewArea Calculate(int windowWidth, int windowHeight)
+	public static ViewArea Calculate(int windowWidth, int windowHeight, AspectRatio aspectRatio = AspectRatio.Wide)
 	{
-		float scale = Math.Min((float)windowWidth / VirtualWidth, (float)windowHeight / VirtualHeight);
+		int displayHeight = Resolution.GetDisplayHeight(aspectRatio);
+		float scale = Math.Min((float)windowWidth / VirtualWidth, (float)windowHeight / displayHeight);
 		int width = Math.Min(windowWidth, (int)MathF.Round(VirtualWidth * scale));
-		int height = Math.Min(windowHeight, (int)MathF.Round(VirtualHeight * scale));
+		int height = Math.Min(windowHeight, (int)MathF.Round(displayHeight * scale));
 
 		return new((windowWidth - width) / 2, (windowHeight - height) / 2, width, height);
 	}

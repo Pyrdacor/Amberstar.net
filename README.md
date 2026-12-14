@@ -26,6 +26,10 @@ copied next to the executable.
 Print or Ctrl+P saves a screenshot of the game area as a PNG file in the folder `Screenshots` next to the executable (or next to
 `Saves` in the application data without write permissions there).
 
+The settings window offers the aspect ratio 16:10 (square pixels like the Amiga) or 4:3 (pixels 1.2 times higher, like the
+DOS version on old monitors). With 4:3 the window sizes are multiples of 320x240 and the game is rendered into a framebuffer
+which is stretched to the window, so all rows of pixels are stretched evenly.
+
 The archive is created and appended with [Amberstar.VersionPacker](#amberstarversionpacker). Instead of appending it, it can also
 be put next to the executable as `versions.dat`. Without packed versions the game uses the data folders of the repository
 (or the folder given by `--data`).

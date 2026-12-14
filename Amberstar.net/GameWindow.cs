@@ -35,6 +35,14 @@ namespace Amberstar
         Configuration? configuration = null;
         // the next rendered frame is saved as a screenshot
         bool screenshotRequested = false;
+        string? screenshotName = null;
+        // With the aspect ratio 4:3 the game is rendered into a frame buffer with a multiple of its size which is
+        // scaled to the view area with linear filtering. Otherwise some pixel rows would be higher than others.
+        uint frameBuffer = 0;
+        uint frameBufferColor = 0;
+        uint frameBufferDepth = 0;
+        int frameBufferWidth = 0;
+        int frameBufferHeight = 0;
 
         public string Identifier { get; } = id;
         public int ExitCode { get; private set; } = 0;
@@ -70,14 +78,14 @@ namespace Amberstar
 
 		MousePosition WindowToVirtualScreen(MousePosition position)
         {
-            var (x, y) = ViewArea.Calculate(Width, Height).ToVirtual(position.X, position.Y);
+            var (x, y) = GetViewArea(Width, Height).ToVirtual(position.X, position.Y);
 
             return new MousePosition(x, y);
 		}
 
         Position VirtualScreenToWindow(Position position)
         {
-            var (x, y) = ViewArea.Calculate(Width, Height).FromVirtual(position.X, position.Y);
+            var (x, y) = GetViewArea(Width, Height).FromVirtual(position.X, position.Y);
 
             return new Position(MathUtil.Round(x), MathUtil.Round(y));
         }
@@ -317,6 +325,8 @@ namespace Amberstar
                 }
 
                 configuration.Load(SettingsPath);
+                // the window sizes of the loaded aspect ratio
+                UpdateResolutions();
                 ApplyWindowSettings();
             }
 
@@ -378,8 +388,27 @@ namespace Amberstar
             UpdateViewport();
         }
 
+        /// <summary>
+        /// The window sizes depend on the aspect ratio. The chosen one keeps its index.
+        /// </summary>
+        void UpdateResolutions()
+        {
+            var monitorSize = window!.Monitor?.Bounds.Size;
+            var aspectRatio = configuration!.AspectRatio;
+
+            configuration.Resolutions = monitorSize == null
+                ? Game.Resolution.GetDefaults(aspectRatio)
+                : Game.Resolution.ForMonitor(monitorSize.Value.X, monitorSize.Value.Y, aspectRatio);
+            configuration.Resolution = Math.Clamp(configuration.Resolution, 0, configuration.Resolutions.Length - 1);
+        }
+
+        Game.AspectRatio CurrentAspectRatio => configuration?.AspectRatio ?? Game.AspectRatio.Wide;
+
+        ViewArea GetViewArea(int width, int height) => ViewArea.Calculate(width, height, CurrentAspectRatio);
+
         void ConfigurationChanged()
         {
+            UpdateResolutions();
             ApplyWindowSettings();
 
             if (scenarioScript == null)
@@ -445,15 +474,23 @@ namespace Amberstar
             if (window != null && window.WindowState != WindowState.Minimized)
             {
 				var gl = GL.GetApi(GLContext);
+
+                if (frameBuffer != 0)
+                    gl.BindFramebuffer(FramebufferTarget.Framebuffer, frameBuffer);
+
 				gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
 				game?.Render(delta);
 				renderer?.Render();
 
+                if (frameBuffer != 0)
+                    ShowFrameBuffer(gl);
+
                 if (screenshotRequested)
                 {
                     screenshotRequested = false;
-                    TakeScreenshot(gl);
+                    TakeScreenshot(gl, screenshotName);
+                    screenshotName = null;
                 }
 
                 window.SwapBuffers();
@@ -463,9 +500,9 @@ namespace Amberstar
         /// <summary>
         /// Saves the game area of the rendered frame (without the black bars) as a PNG file to the folder Screenshots.
         /// </summary>
-        void TakeScreenshot(GL gl)
+        void TakeScreenshot(GL gl, string? fileName = null)
         {
-            var area = ViewArea.Calculate(window!.FramebufferSize.X, window.FramebufferSize.Y);
+            var area = GetViewArea(window!.FramebufferSize.X, window.FramebufferSize.Y);
 
             if (area.Width <= 0 || area.Height <= 0)
                 return;
@@ -482,7 +519,7 @@ namespace Amberstar
                 {
                     var folder = SaveFolders.ScreenshotFolder;
                     Directory.CreateDirectory(folder);
-                    var name = $"Screenshot_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}";
+                    var name = fileName ?? $"Screenshot_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}";
                     var path = Path.Combine(folder, name + ".png");
 
                     for (int i = 2; File.Exists(path); i++)
@@ -552,10 +589,102 @@ namespace Amberstar
             if (renderer == null)
                 return;
 
-            var area = ViewArea.Calculate(window!.FramebufferSize.X, window.FramebufferSize.Y);
+            var area = GetViewArea(window!.FramebufferSize.X, window.FramebufferSize.Y);
+            var gl = GL.GetApi(GLContext);
 
-            renderer.Resize(new Size(area.Width, area.Height));
-            GL.GetApi(GLContext).Viewport(area.X, area.Y, (uint)area.Width, (uint)area.Height);
+            if (UseFrameBuffer && area.Width > 0 && area.Height > 0)
+            {
+                // the smallest multiple of the game size which covers the view area
+                int factor = Math.Max(1, (int)Math.Ceiling(Math.Max(area.Width / 320.0, area.Height / 200.0)));
+
+                CreateFrameBuffer(gl, 320 * factor, 200 * factor);
+                // the renderer draws into the whole frame buffer
+                renderer.Resize(new Size(frameBufferWidth, frameBufferHeight));
+            }
+            else
+            {
+                DeleteFrameBuffer(gl);
+                renderer.Resize(new Size(area.Width, area.Height));
+                gl.Viewport(area.X, area.Y, (uint)area.Width, (uint)area.Height);
+            }
+        }
+
+        bool UseFrameBuffer
+        {
+            get
+            {
+#if GLES
+                // OpenGL ES 2 can't blit frame buffers, the game is just stretched.
+                return false;
+#else
+                return CurrentAspectRatio == Game.AspectRatio.Classic;
+#endif
+            }
+        }
+
+        void CreateFrameBuffer(GL gl, int width, int height)
+        {
+            if (frameBuffer != 0 && frameBufferWidth == width && frameBufferHeight == height)
+                return;
+
+            DeleteFrameBuffer(gl);
+
+            frameBuffer = gl.GenFramebuffer();
+            gl.BindFramebuffer(FramebufferTarget.Framebuffer, frameBuffer);
+
+            frameBufferColor = gl.GenRenderbuffer();
+            gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, frameBufferColor);
+            gl.RenderbufferStorage(RenderbufferTarget.Renderbuffer, InternalFormat.Rgba8, (uint)width, (uint)height);
+            gl.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.ColorAttachment0, RenderbufferTarget.Renderbuffer, frameBufferColor);
+
+            // the 3D maps need the depth
+            frameBufferDepth = gl.GenRenderbuffer();
+            gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, frameBufferDepth);
+            gl.RenderbufferStorage(RenderbufferTarget.Renderbuffer, InternalFormat.DepthComponent24, (uint)width, (uint)height);
+            gl.FramebufferRenderbuffer(FramebufferTarget.Framebuffer, FramebufferAttachment.DepthAttachment, RenderbufferTarget.Renderbuffer, frameBufferDepth);
+
+            bool complete = gl.CheckFramebufferStatus(FramebufferTarget.Framebuffer) == GLEnum.FramebufferComplete;
+
+            gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, 0);
+            gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+
+            if (!complete)
+            {
+                // the game is just stretched then
+                Console.WriteLine("The frame buffer for the aspect ratio 4:3 could not be created.");
+                DeleteFrameBuffer(gl);
+                return;
+            }
+
+            frameBufferWidth = width;
+            frameBufferHeight = height;
+        }
+
+        void DeleteFrameBuffer(GL gl)
+        {
+            if (frameBuffer == 0)
+                return;
+
+            gl.DeleteFramebuffer(frameBuffer);
+            gl.DeleteRenderbuffer(frameBufferColor);
+            gl.DeleteRenderbuffer(frameBufferDepth);
+            frameBuffer = frameBufferColor = frameBufferDepth = 0;
+            frameBufferWidth = frameBufferHeight = 0;
+        }
+
+        /// <summary>
+        /// Scales the frame buffer to the view area of the window (the rest are black bars).
+        /// </summary>
+        void ShowFrameBuffer(GL gl)
+        {
+            var area = GetViewArea(window!.FramebufferSize.X, window.FramebufferSize.Y);
+
+            gl.BindFramebuffer(FramebufferTarget.Framebuffer, 0);
+            gl.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
+            gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, frameBuffer);
+            gl.BlitFramebuffer(0, 0, frameBufferWidth, frameBufferHeight, area.X, area.Y, area.X + area.Width, area.Y + area.Height,
+                ClearBufferMask.ColorBufferBit, BlitFramebufferFilter.Linear);
+            gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, 0);
         }
 
         void Window_StateChanged(WindowState state)
@@ -617,6 +746,12 @@ namespace Amberstar
 
         void IScenarioScriptHost.Exit() => window?.Close();
 
+        void IScenarioScriptHost.Screenshot(string name)
+        {
+            screenshotName = name;
+            screenshotRequested = true;
+        }
+
         public void Run()
         {
             try
@@ -633,7 +768,7 @@ namespace Amberstar
                     ? new GraphicsAPI(ContextAPI.OpenGL, ContextProfile.Core, ContextFlags.ForwardCompatible, new APIVersion(3, 3))
                     : GraphicsAPI.Default;
 #endif
-                var version = Assembly.GetExecutingAssembly().GetName().Version;
+                var version = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0, 0);
                 gameVersion = $"Amberstar.net v{version.Major}.{version.Minor}.{version.Build}";
                 var videoMode = new VideoMode(60);
                 var options = new WindowOptions(true, new WindowDimension(100, 100),

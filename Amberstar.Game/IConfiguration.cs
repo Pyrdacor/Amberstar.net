@@ -42,27 +42,54 @@ public enum WindowMode
 }
 
 /// <summary>
+/// How the 320x200 pixels of the game are shown.
+/// </summary>
+public enum AspectRatio
+{
+    /// <summary>
+    /// Square pixels (16:10).
+    /// </summary>
+    Wide,
+    /// <summary>
+    /// The pixels are 1.2 times higher than wide like on the monitors of the time (4:3, 320x240).
+    /// </summary>
+    Classic
+}
+
+/// <summary>
 /// The size of the game window.
 /// </summary>
 public readonly record struct Resolution(int Width, int Height)
 {
     const int VirtualWidth = 320;
     const int VirtualHeight = 200;
+    // the height of the game with the aspect ratio 4:3
+    const int ClassicHeight = 240;
     const int MaxCount = 3;
     const int ReservedMonitorHeight = 100; // title bar and task bar
 
     public static readonly Resolution[] Defaults = [new(960, 600), new(1280, 800), new(1920, 1200)];
 
+    public static readonly Resolution[] ClassicDefaults = [new(960, 720), new(1280, 960), new(1600, 1200)];
+
+    /// <summary>
+    /// The shown height of the 200 pixel rows of the game.
+    /// </summary>
+    public static int GetDisplayHeight(AspectRatio aspectRatio) => aspectRatio == AspectRatio.Classic ? ClassicHeight : VirtualHeight;
+
+    public static Resolution[] GetDefaults(AspectRatio aspectRatio) => aspectRatio == AspectRatio.Classic ? ClassicDefaults : Defaults;
+
     /// <summary>
     /// The largest multiples of the game size which fit into a window on the given monitor, ascending.
     /// There are less of them only on very small monitors. The smallest multiple is always available.
     /// </summary>
-    public static Resolution[] ForMonitor(int monitorWidth, int monitorHeight)
+    public static Resolution[] ForMonitor(int monitorWidth, int monitorHeight, AspectRatio aspectRatio = AspectRatio.Wide)
     {
-        int maxFactor = Math.Max(1, Math.Min((monitorWidth - 1) / VirtualWidth, (monitorHeight - ReservedMonitorHeight) / VirtualHeight));
+        int height = GetDisplayHeight(aspectRatio);
+        int maxFactor = Math.Max(1, Math.Min((monitorWidth - 1) / VirtualWidth, (monitorHeight - ReservedMonitorHeight) / height));
         int count = Math.Min(MaxCount, maxFactor);
 
-        return Enumerable.Range(maxFactor - count + 1, count).Select(factor => new Resolution(factor * VirtualWidth, factor * VirtualHeight)).ToArray();
+        return Enumerable.Range(maxFactor - count + 1, count).Select(factor => new Resolution(factor * VirtualWidth, factor * height)).ToArray();
     }
 
     public override string ToString() => $"{Width}X{Height}";
@@ -81,6 +108,8 @@ public interface IConfiguration
     int Resolution { get; set; }
 
     WindowMode WindowMode { get; set; }
+
+    AspectRatio AspectRatio { get; set; }
 
     /// <summary>
     /// The percentage of the maximum hit points and spell points which a rest in the camp gives.

@@ -19,8 +19,9 @@ internal sealed class SettingsScreen() : WindowScreen(WindowX, WindowY, WindowWi
 	const byte TextColorIndex = 15;
 	const int ResolutionEntry = 0;
 	const int WindowModeEntry = 1;
-	const int CampRegenerationEntry = 2;
-	const int EntryCount = 3;
+	const int AspectRatioEntry = 2;
+	const int CampRegenerationEntry = 3;
+	const int EntryCount = 4;
 	const int ListTextPadding = 3;
 	const int CharacterWidth = 6;
 	static readonly int[] campRegenerations = [10, 50];
@@ -71,6 +72,7 @@ internal sealed class SettingsScreen() : WindowScreen(WindowX, WindowY, WindowWi
 				WindowMode.BorderlessWindow => ProgramText.SettingsFullscreenWindow,
 				_ => ProgramText.SettingsNative,
 			})),
+			AspectRatioEntry => (Game.GetProgramText(ProgramText.SettingsAspectRatio), configuration.AspectRatio == AspectRatio.Classic ? "4:3" : "16:10"),
 			_ => (Game.GetProgramText(ProgramText.SettingsCampRegeneration), $"{configuration.CampRegeneration}%"),
 		};
 		// All characters have the same width, so spaces align the values to the right.
@@ -98,6 +100,10 @@ internal sealed class SettingsScreen() : WindowScreen(WindowX, WindowY, WindowWi
 			case WindowModeEntry:
 				Game.SelectNextWindowMode();
 				return;
+			case AspectRatioEntry:
+				// The frontend chooses the window sizes of the aspect ratio.
+				configuration.AspectRatio = configuration.AspectRatio == AspectRatio.Classic ? AspectRatio.Wide : AspectRatio.Classic;
+				break;
 			case CampRegenerationEntry:
 				configuration.CampRegeneration = campRegenerations[(Array.IndexOf(campRegenerations, configuration.CampRegeneration) + 1) % campRegenerations.Length];
 				break;
@@ -105,8 +111,9 @@ internal sealed class SettingsScreen() : WindowScreen(WindowX, WindowY, WindowWi
 				return;
 		}
 
-		UpdateTexts();
+		// the frontend applies the settings first (e.g. the window sizes of another aspect ratio)
 		Game.SettingsChanged();
+		UpdateTexts();
 	}
 
 	internal void UpdateTexts()
