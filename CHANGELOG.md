@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 ### Added
 - Screenshots with Print or Ctrl+P like in Ambermoon.net. The game area is saved as a PNG file in the folder Screenshots next to the executable (or in the user data without write permissions there).
