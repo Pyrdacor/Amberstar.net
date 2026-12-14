@@ -33,6 +33,8 @@ namespace Amberstar
         int? selectedVersionIndex = null;
         AudioOutput? audioOutput = null;
         Configuration? configuration = null;
+        // the next rendered frame is saved as a screenshot
+        bool screenshotRequested = false;
 
         public string Identifier { get; } = id;
         public int ExitCode { get; private set; } = 0;
@@ -103,6 +105,14 @@ namespace Amberstar
 
         void Keyboard_KeyDown(IKeyboard keyboard, Key key, int value)
         {
+            // print or Ctrl+P saves a screenshot like in Ambermoon.net
+            if (key == Key.PrintScreen ||
+                (key == Key.P && (keyboard.IsKeyPressed(Key.ControlLeft) || keyboard.IsKeyPressed(Key.ControlRight))))
+            {
+                screenshotRequested = true;
+                return;
+            }
+
             game?.KeyDown(InputConverter.Convert(key), InputConverter.GetModifiers(keyboard));
 		}
 
@@ -440,8 +450,52 @@ namespace Amberstar
 				game?.Render(delta);
 				renderer?.Render();
 
+                if (screenshotRequested)
+                {
+                    screenshotRequested = false;
+                    TakeScreenshot(gl);
+                }
+
                 window.SwapBuffers();
             }
+        }
+
+        /// <summary>
+        /// Saves the game area of the rendered frame (without the black bars) as a PNG file to the folder Screenshots.
+        /// </summary>
+        void TakeScreenshot(GL gl)
+        {
+            var area = ViewArea.Calculate(window!.FramebufferSize.X, window.FramebufferSize.Y);
+
+            if (area.Width <= 0 || area.Height <= 0)
+                return;
+
+            var pixels = new byte[area.Width * area.Height * 4];
+            gl.ReadBuffer(ReadBufferMode.Back);
+            gl.PixelStore(PixelStoreParameter.PackAlignment, 1);
+            gl.ReadPixels<byte>(area.X, area.Y, (uint)area.Width, (uint)area.Height, PixelFormat.Rgba, PixelType.UnsignedByte, pixels);
+
+            // encoding takes a moment, so the game continues meanwhile
+            Task.Run(() =>
+            {
+                try
+                {
+                    var folder = SaveFolders.ScreenshotFolder;
+                    Directory.CreateDirectory(folder);
+                    var name = $"Screenshot_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}";
+                    var path = Path.Combine(folder, name + ".png");
+
+                    for (int i = 2; File.Exists(path); i++)
+                        path = Path.Combine(folder, $"{name}_{i}.png");
+
+                    File.WriteAllBytes(path, PngWriter.Encode(area.Width, area.Height, pixels, true));
+                    Console.WriteLine($"Screenshot saved to '{path}'.");
+                }
+                catch (Exception exception)
+                {
+                    Console.WriteLine($"Failed to save the screenshot: {exception.Message}");
+                }
+            });
         }
 
         void Window_Update(double delta)

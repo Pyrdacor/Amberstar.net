@@ -28,6 +28,13 @@ public sealed class SaveFolders(string executableFolder, string userFolder)
 	public string SettingsPath => Path.Combine(Choose("", GetSettingsFiles), SettingsFileName);
 
 	/// <summary>
+	/// Screenshots are stored in the folder Screenshots next to the executable or in the user data
+	/// without write permissions there (beside the folder Saves).
+	/// </summary>
+	public string ScreenshotFolder =>
+		Path.Combine(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(IsExecutableFolderWritable() ? executableFolder : userFolder))!, "Screenshots");
+
+	/// <summary>
 	/// The path of the savegame to continue the game. The slots are stored next to it.
 	/// Each packed game version has its own sub folder.
 	/// </summary>

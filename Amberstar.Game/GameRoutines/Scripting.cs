@@ -351,6 +351,11 @@ partial class Game
 
 	public bool ScriptMapShown => ScreenHandler.FindMapScreen() is Map2DScreen { ScriptMapShown: true };
 
+	/// <summary>
+	/// Any tile of the 2D map is visible (they are hidden while a screen like the inventory covers the map).
+	/// </summary>
+	public bool ScriptMapTilesShown => ScreenHandler.FindMapScreen() is Map2DScreen { ScriptMapTilesShown: true };
+
 	public void ScriptEmptyChest(int chestIndex)
 	{
 		State.SetChestGold(chestIndex, 0);
@@ -360,6 +365,11 @@ partial class Game
 	}
 
 	public int ScriptDamageSplashes => damageSplashActions.Count;
+
+	/// <summary>
+	/// The magic sparkles which are shown over portraits.
+	/// </summary>
+	public int ScriptMagicSparklesShown => ScriptMagicSparkles;
 
 	public bool ScriptPlaceTransport(int mapIndex, int x, int y, string type) => State.TryAddTransport(Enum.Parse<TransportType>(type, true), x, y, mapIndex);
 

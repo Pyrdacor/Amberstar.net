@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Screenshots with Print or Ctrl+P like in Ambermoon.net. The game area is saved as a PNG file in the folder Screenshots next to the executable (or in the user data without write permissions there).
+
+### Changed
+- The teleport spell works like in the original program: it moves the party up to 20 tiles in its direction to the farthest tile with one of the allowed grounds inside the current world map part. Before it moved the party only up to half the view onto any walkable tile.
+
+### Fixed
+- Teleport with a scroll (or another item) in the inventory no longer shows the tiles of the map in the inventory. The map is updated when the inventory is closed.
+- Provide food sparkles at the portraits of the party members like the shipped original program.
+
 ## 1.0.0
 
 ### Added
