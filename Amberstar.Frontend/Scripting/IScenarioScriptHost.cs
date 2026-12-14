@@ -15,4 +15,8 @@ public interface IScenarioScriptHost
 	/// Closes the game.
 	/// </summary>
 	void Exit();
+	/// <summary>
+	/// Saves the next rendered frame to Screenshots/name.png (only in a window).
+	/// </summary>
+	void Screenshot(string name);
 }

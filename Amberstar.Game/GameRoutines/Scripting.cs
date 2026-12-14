@@ -61,9 +61,20 @@ partial class Game
 
 	public string ScriptCursor => Cursor.CursorType.ToString();
 
-	public string ScriptSettings => $"{Configuration.Resolution} {Configuration.WindowMode} {Configuration.CampRegeneration}";
+	public string ScriptSettings => $"{Configuration.Resolution} {Configuration.WindowMode} {Configuration.AspectRatio} {Configuration.CampRegeneration}";
 
 	public void ScriptSelectSetting(int entry) => (ScreenHandler.ActiveScreen as SettingsScreen)?.Select(entry);
+
+	/// <summary>
+	/// Changes the aspect ratio like the settings (scenario scripts don't save the settings).
+	/// </summary>
+	public void ScriptSetAspectRatio(AspectRatio aspectRatio)
+	{
+		Configuration.AspectRatio = aspectRatio;
+		SettingsChanged();
+	}
+
+	public void ScriptSetMusic(bool on) => SetMusic(on);
 
 	public string? ScriptShownProtection => (ScreenHandler.ActiveScreen as InventoryScreen)?.ScriptShownProtection;
 

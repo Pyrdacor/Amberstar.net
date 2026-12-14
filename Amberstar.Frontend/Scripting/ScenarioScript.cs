@@ -120,6 +120,9 @@ using G = Game.Game;
 ///   placetransport &lt;map&gt; &lt;x&gt; &lt;y&gt; &lt;type&gt;
 ///                             place a transport (Horse, Raft or Ship) on the world map
 ///   key &lt;key&gt; [modifiers]     press and release a key (Amberstar.Game.Key name, e.g. Enter, Escape, F5)
+///   aspectratio &lt;Wide|Classic&gt;  show the game with 16:10 or 4:3 (not saved)
+///   music &lt;0|1&gt;                switch the music off or on
+///   screenshot &lt;name&gt;          save the next frame to Screenshots/&lt;name&gt;.png (only in a window)
 ///   hold &lt;key&gt; &lt;ms&gt;          hold a key for some milliseconds (e.g. movement keys)
 ///   click &lt;x&gt; &lt;y&gt; [right]     click at a game position (320x200)
 ///   hover &lt;x&gt; &lt;y&gt;             move the mouse to a game position (320x200)
@@ -1107,6 +1110,16 @@ public sealed class ScenarioScript
 				break;
 			case "settingsselect":
 				game.ScriptSelectSetting(Arg(0));
+				break;
+			case "aspectratio":
+				game.ScriptSetAspectRatio(ParseEnum<AspectRatio>(args[0]));
+				break;
+			case "music":
+				game.ScriptSetMusic(ParseBool(args[0]));
+				break;
+			case "screenshot":
+				host.Screenshot(args[0]);
+				continueTime = time + 0.2;
 				break;
 			case "cursor":
 			{

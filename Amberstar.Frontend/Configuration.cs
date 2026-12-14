@@ -16,6 +16,7 @@ public sealed class Configuration : IConfiguration
     public Resolution[] Resolutions { get; set; } = Game.Resolution.Defaults;
     public int Resolution { get; set; } = DefaultResolution;
     public WindowMode WindowMode { get; set; } = WindowMode.Window;
+    public AspectRatio AspectRatio { get; set; } = AspectRatio.Wide;
     public int CampRegeneration { get; set; } = DefaultCampRegeneration;
     public int WindowX { get; set; } = DefaultWindowX;
     public int WindowY { get; set; } = DefaultWindowY;
@@ -58,6 +59,10 @@ public sealed class Configuration : IConfiguration
                     if (Enum.TryParse<WindowMode>(parts[1], out var windowMode) && Enum.IsDefined(windowMode))
                         WindowMode = windowMode;
                     break;
+                case nameof(AspectRatio):
+                    if (Enum.TryParse<AspectRatio>(parts[1], out var aspectRatio) && Enum.IsDefined(aspectRatio))
+                        AspectRatio = aspectRatio;
+                    break;
                 case nameof(CampRegeneration):
                     if (int.TryParse(parts[1], out int campRegeneration) && campRegeneration is 10 or 50)
                         CampRegeneration = campRegeneration;
@@ -77,6 +82,7 @@ public sealed class Configuration : IConfiguration
         [
             $"{nameof(Resolution)}={Resolution}",
             $"{nameof(WindowMode)}={WindowMode}",
+            $"{nameof(AspectRatio)}={AspectRatio}",
             $"{nameof(CampRegeneration)}={CampRegeneration}"
         ]);
     }
