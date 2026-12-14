@@ -23,6 +23,9 @@ stored in `Amberstar.net/Saves` of the application data of the user (e.g. `%APPD
 If there are no savegames or settings next to the executable but in the application data (e.g. from older versions), they are
 copied next to the executable.
 
+Print or Ctrl+P saves a screenshot of the game area as a PNG file in the folder `Screenshots` next to the executable (or next to
+`Saves` in the application data without write permissions there).
+
 The archive is created and appended with [Amberstar.VersionPacker](#amberstarversionpacker). Instead of appending it, it can also
 be put next to the executable as `versions.dat`. Without packed versions the game uses the data folders of the repository
 (or the folder given by `--data`).

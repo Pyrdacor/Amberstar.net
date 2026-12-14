@@ -261,6 +261,8 @@ internal class Map2DScreen : ButtonGridScreen, IScriptMapScreen
 	TravelType playedTravelType = TravelType.Walk;
 	bool additionalMoveRequested = false;
 	bool screenPushPlayerWasVisible = false;
+	// the party was teleported while a screen covered the map (e.g. a scroll in the inventory)
+	bool teleportedWhileCovered = false;
 	SpecialItemDisplay? specialItemDisplay;
 	byte palette = 0;
 	long delayedMoveActionIndex = -1;
@@ -349,6 +351,12 @@ internal class Map2DScreen : ButtonGridScreen, IScriptMapScreen
 		UpdateSpecialItems();
 
 		base.ScreenPopped(screen);
+
+		if (teleportedWhileCovered && Game.ScreenHandler.ActiveScreen == this)
+		{
+			teleportedWhileCovered = false;
+			AfterMove();
+		}
 
 		Game.Resume();
 	}
@@ -788,6 +796,8 @@ internal class Map2DScreen : ButtonGridScreen, IScriptMapScreen
 	}
 
 	internal bool ScriptMapShown => player!.Visible;
+
+	internal bool ScriptMapTilesShown => underlay.Values.Any(tile => tile.Visible) || overlay.Values.Any(tile => tile.Visible);
 
 	internal bool? ScriptOverlayShown(int mapIndex, int x, int y)
 	{
@@ -1891,9 +1901,14 @@ internal class Map2DScreen : ButtonGridScreen, IScriptMapScreen
 		RequestButtonSetup();
 	}
 
+	// the teleport spell only moves the party up to 20 tiles onto these underlay tiles (MTeleport in the shipped program)
+	const int TeleportDistance = 20;
+	static readonly byte[] TeleportTargetUnderlays = [0x02, 0x03, 0x12, 0x13, 0x14, 0x15, 0x23];
+
 	/// <summary>
-	/// Finds the farthest tile in the party direction inside the view where the party
-	/// could move to. Returns null if there is none (Teleport spell).
+	/// Finds the farthest tile in the party direction (up to 20 tiles) inside the world map part of the party
+	/// whose underlay is one of the teleport targets. Returns null if this is no world map and the party
+	/// position if there is no such tile (MTeleport in the shipped program, not in the released source code).
 	/// </summary>
 	internal Position? FindTeleportTarget()
 	{
@@ -1901,30 +1916,44 @@ internal class Map2DScreen : ButtonGridScreen, IScriptMapScreen
 			return null;
 
 		var position = Game.State.PartyPosition;
-		var (offsetX, offsetY, distance) = Game.State.PartyDirection switch
+		var (offsetX, offsetY) = Game.State.PartyDirection switch
 		{
-			Direction.Up => (0, -1, TileRows / 2),
-			Direction.Right => (1, 0, TilesPerRow / 2),
-			Direction.Down => (0, 1, TileRows / 2),
-			_ => (-1, 0, TilesPerRow / 2)
+			Direction.Up => (0, -1),
+			Direction.Right => (1, 0),
+			Direction.Down => (0, 1),
+			_ => (-1, 0)
 		};
+		// the original only knows the map part of the party (Map_pointer)
+		int partX = position.X < WorldMapWidth ? 0 : WorldMapWidth;
+		int partY = position.Y < WorldMapHeight ? 0 : WorldMapHeight;
 
-		for (; distance > 1; distance--)
+		for (int distance = TeleportDistance; distance > 0; distance--)
 		{
 			int x = position.X + offsetX * distance;
 			int y = position.Y + offsetY * distance;
 
-			if (x >= 0 && y >= 0 && x < map!.Width && y < map.Height && !TileBlocksMovement(x, y))
+			if (x < partX || y < partY || x >= partX + WorldMapWidth || y >= partY + WorldMapHeight)
+				continue;
+
+			if (TeleportTargetUnderlays.Contains(map!.Tiles[x + y * map.Width].Underlay))
 				return new(x, y);
 		}
 
-		return null;
+		return position;
 	}
 
 	internal void TeleportParty(Position target)
 	{
+		if (target == Game.State.PartyPosition)
+			return;
+
 		Game.State.SetPartyPosition(target.X, target.Y);
-		AfterMove();
+
+		// The inventory can cover the map. The map is updated when it is closed, otherwise its tiles would be shown.
+		if (Game.ScreenHandler.ActiveScreen == this)
+			AfterMove();
+		else
+			teleportedWhileCovered = true;
 	}
 
 	internal byte Palette => palette;

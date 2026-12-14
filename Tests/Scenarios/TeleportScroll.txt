@@ -1,0 +1,23 @@
+# The teleport scroll (item 56) used in the inventory moves the party on the world map. The map is only updated when the
+# inventory is closed. Before the tiles of the map were shown in the inventory.
+waittext
+dismissall
+# Satine (gray wizard) can use the scroll
+join 62
+give 2 56
+teleport 37 11 14
+waitidle
+move right
+pos 12 14
+key F2
+waitscreen Inventory
+button 3
+invslot 1
+wait 2000
+screen Inventory
+maptilesshown 0
+key Escape
+waitidle
+screen Map2D
+maptilesshown 1
+pos 32 14

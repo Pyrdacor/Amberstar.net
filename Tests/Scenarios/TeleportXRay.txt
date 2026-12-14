@@ -44,7 +44,8 @@ move left
 teleport 65 24 14
 dismissall
 shadow 26 14 1
-# --- teleport on the world map moves the party in its direction
+# --- teleport on the world map moves the party up to 20 tiles in its direction onto one of the allowed underlays
+# (MTeleport in the shipped program: the farthest tile with the underlay 2, 3, $12-$15 or $23 inside the map part)
 teleport 37 11 14
 waitidle
 move right
@@ -53,4 +54,11 @@ button 4
 waitscreen SpellSelect
 spell Gray 25
 waitidle
-pos 17 14
+pos 32 14
+# --- only the map part of the party counts: the farthest allowed tile is 50,14 (the next part would have one at 2,14)
+button 4
+waitscreen SpellSelect
+spell Gray 25
+waitidle
+map 37
+pos 50 14

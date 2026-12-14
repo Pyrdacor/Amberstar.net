@@ -183,6 +183,9 @@ partial class Game
 
 	const int SparkleSteps = 12;
 	const long TicksPerSparkleStep = 3;
+	int shownMagicSparkles = 0;
+
+	internal int ScriptMagicSparkles => shownMagicSparkles;
 
 	/// <summary>
 	/// Shows magic sparkles over the portrait of a party member (Do_sparkle in the original).
@@ -204,6 +207,7 @@ partial class Game
 		sparkle.FrameCount = 3;
 		sparkle.CurrentFrameIndex = 0;
 		sparkle.Visible = true;
+		shownMagicSparkles++;
 
 		int step = 0;
 
@@ -212,6 +216,7 @@ partial class Game
 			if (++step == SparkleSteps)
 			{
 				sparkle.Visible = false;
+				shownMagicSparkles--;
 				return;
 			}
 
@@ -506,6 +511,8 @@ partial class Game
 					{
 						partyMember.Food++;
 						partyMember.TotalWeight += FoodWeight;
+						// the shipped program sparkles at each provided party member (not in the released source code)
+						ShowMagicSparkle(partyMember);
 					}, NotAliveConditions);
 					finished();
 				});
@@ -762,7 +769,7 @@ partial class Game
 			case GraySpell.Levitation:
 				Levitate(finished);
 				break;
-			// Note: Teleport and x-ray vision are not part of the original source code.
+			// Note: Teleport and x-ray vision are not part of the released source code (MTeleport in the shipped program).
 			case GraySpell.Teleport:
 				if (ScreenHandler.FindMapScreen() is not Map2DScreen mapScreen || mapScreen.FindTeleportTarget() is not Position target)
 					ShowTextMessage(LoadMessageText(Message.SpellDoesNotWorkHere), finished);
