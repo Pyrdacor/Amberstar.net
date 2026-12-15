@@ -1,7 +1,8 @@
-# The settings of the remake are chosen in a list which is opened from the options. The camp regeneration is 10% (like in the original) or 50%.
+# The settings of the remake are chosen in a list which is opened from the options. The aspect ratio is 16:10 (square pixels) or 4:3
+# (like the monitors of the time). The camp regeneration is 10% (like in the original) or 50%.
 waittext
 dismissall
-setting 1 Window 10
+setting 1 Window Wide 10
 click 230 170 right
 wait 200
 button 8
@@ -10,28 +11,33 @@ button 5
 waitscreen Settings
 # --- each click chooses the next value
 settingsselect 0
-setting 2 Window 10
+setting 2 Window Wide 10
 settingsselect 0
 settingsselect 0
-setting 1 Window 10
+setting 1 Window Wide 10
 settingsselect 1
-setting 1 BorderlessWindow 10
+setting 1 BorderlessWindow Wide 10
 # --- only windows have a resolution of their own
 settingsselect 0
-setting 1 BorderlessWindow 10
+setting 1 BorderlessWindow Wide 10
 settingsselect 1
-setting 1 Native 10
+setting 1 Native Wide 10
 settingsselect 1
-setting 1 Window 10
+setting 1 Window Wide 10
 # --- F11 chooses the next window mode
 key F11
-setting 1 BorderlessWindow 10
+setting 1 BorderlessWindow Wide 10
 key F11
 key F11
-setting 1 Window 10
-# --- 50% in the camp
+setting 1 Window Wide 10
+# --- the aspect ratio 4:3 and back
 settingsselect 2
-setting 1 Window 50
+setting 1 Window Classic 10
+settingsselect 2
+setting 1 Window Wide 10
+# --- 50% in the camp
+settingsselect 3
+setting 1 Window Wide 50
 key Escape
 wait 300
 screen Options

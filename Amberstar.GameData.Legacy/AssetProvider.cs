@@ -680,10 +680,20 @@ public class AssetProvider : IAssetProvider
 		if (file == null)
 			return [];
 
-		container = new FileReader().ReadFile(fileName, file.Stream.GetReader());
+		container = ReadContainer(fileName, file);
 		assetContainers.Add(type, container);
 
 		return container.Files.Keys;
+	}
+
+	/// <summary>
+	/// The file is read into memory, so it isn't kept open (e.g. the data folder can be deleted then).
+	/// </summary>
+	private static IFileContainer ReadContainer(string fileName, IReadOnlyFile file)
+	{
+		using var fileReader = file.Stream.GetReader();
+
+		return new FileReader().ReadFile(fileName, new DataReader(fileReader.ReadToEnd()));
 	}
 
 	public virtual IAsset? GetAsset(AssetIdentifier identifier)
@@ -733,7 +743,7 @@ public class AssetProvider : IAssetProvider
 			if (file == null)
 				return null;
 
-			container = new FileReader().ReadFile(fileName, file.Stream.GetReader());
+			container = ReadContainer(fileName, file);
 			assetContainers.Add(identifier.Type, container);
 		}
 

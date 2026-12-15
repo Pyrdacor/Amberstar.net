@@ -61,9 +61,20 @@ partial class Game
 
 	public string ScriptCursor => Cursor.CursorType.ToString();
 
-	public string ScriptSettings => $"{Configuration.Resolution} {Configuration.WindowMode} {Configuration.CampRegeneration}";
+	public string ScriptSettings => $"{Configuration.Resolution} {Configuration.WindowMode} {Configuration.AspectRatio} {Configuration.CampRegeneration}";
 
 	public void ScriptSelectSetting(int entry) => (ScreenHandler.ActiveScreen as SettingsScreen)?.Select(entry);
+
+	/// <summary>
+	/// Changes the aspect ratio like the settings (scenario scripts don't save the settings).
+	/// </summary>
+	public void ScriptSetAspectRatio(AspectRatio aspectRatio)
+	{
+		Configuration.AspectRatio = aspectRatio;
+		SettingsChanged();
+	}
+
+	public void ScriptSetMusic(bool on) => SetMusic(on);
 
 	public string? ScriptShownProtection => (ScreenHandler.ActiveScreen as InventoryScreen)?.ScriptShownProtection;
 
@@ -351,6 +362,11 @@ partial class Game
 
 	public bool ScriptMapShown => ScreenHandler.FindMapScreen() is Map2DScreen { ScriptMapShown: true };
 
+	/// <summary>
+	/// Any tile of the 2D map is visible (they are hidden while a screen like the inventory covers the map).
+	/// </summary>
+	public bool ScriptMapTilesShown => ScreenHandler.FindMapScreen() is Map2DScreen { ScriptMapTilesShown: true };
+
 	public void ScriptEmptyChest(int chestIndex)
 	{
 		State.SetChestGold(chestIndex, 0);
@@ -360,6 +376,11 @@ partial class Game
 	}
 
 	public int ScriptDamageSplashes => damageSplashActions.Count;
+
+	/// <summary>
+	/// The magic sparkles which are shown over portraits.
+	/// </summary>
+	public int ScriptMagicSparklesShown => ScriptMagicSparkles;
 
 	public bool ScriptPlaceTransport(int mapIndex, int x, int y, string type) => State.TryAddTransport(Enum.Parse<TransportType>(type, true), x, y, mapIndex);
 

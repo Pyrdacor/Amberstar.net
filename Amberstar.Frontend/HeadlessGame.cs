@@ -128,6 +128,9 @@ public sealed class HeadlessGame : IScenarioScriptHost, IDisposable
 
 	void IScenarioScriptHost.Exit() => ExitRequested = true;
 
+	// nothing is rendered without a window
+	void IScenarioScriptHost.Screenshot(string name) { }
+
 	public void Dispose()
 	{
 		if (!disposed)

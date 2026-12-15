@@ -114,10 +114,15 @@ using G = Game.Game;
 ///                             print the transport at a position (none, Horse, Raft or Ship), optionally check it
 ///   emptychest &lt;chest&gt;         remove the gold and all items of a chest
 ///   mapshown &lt;0|1&gt;             check if the sprites of a 2D map are shown
+///   maptilesshown &lt;0|1&gt;        check if any tile of the 2D map is shown (hidden while e.g. the inventory covers it)
 ///   damagesplashes &lt;count&gt;     check the amount of shown damage splashes at the portraits
+///   magicsparkles &lt;count&gt;      check the amount of shown magic sparkles over the portraits
 ///   placetransport &lt;map&gt; &lt;x&gt; &lt;y&gt; &lt;type&gt;
 ///                             place a transport (Horse, Raft or Ship) on the world map
 ///   key &lt;key&gt; [modifiers]     press and release a key (Amberstar.Game.Key name, e.g. Enter, Escape, F5)
+///   aspectratio &lt;Wide|Classic&gt;  show the game with 16:10 or 4:3 (not saved)
+///   music &lt;0|1&gt;                switch the music off or on
+///   screenshot &lt;name&gt;          save the next frame to Screenshots/&lt;name&gt;.png (only in a window)
 ///   hold &lt;key&gt; &lt;ms&gt;          hold a key for some milliseconds (e.g. movement keys)
 ///   click &lt;x&gt; &lt;y&gt; [right]     click at a game position (320x200)
 ///   hover &lt;x&gt; &lt;y&gt;             move the mouse to a game position (320x200)
@@ -715,6 +720,12 @@ public sealed class ScenarioScript
 			case "mapshown":
 				CheckBool("mapshown", game.ScriptMapShown, ParseBool(args[0]));
 				break;
+			case "maptilesshown":
+				CheckBool("maptilesshown", game.ScriptMapTilesShown, ParseBool(args[0]));
+				break;
+			case "magicsparkles":
+				Report(game.ScriptMagicSparklesShown == Arg(0), $"magic sparkles = {game.ScriptMagicSparklesShown} (expected {Arg(0)})");
+				break;
 			case "damagesplashes":
 				Report(game.ScriptDamageSplashes == Arg(0), $"damage splashes = {game.ScriptDamageSplashes} (expected {Arg(0)})");
 				break;
@@ -1099,6 +1110,16 @@ public sealed class ScenarioScript
 				break;
 			case "settingsselect":
 				game.ScriptSelectSetting(Arg(0));
+				break;
+			case "aspectratio":
+				game.ScriptSetAspectRatio(ParseEnum<AspectRatio>(args[0]));
+				break;
+			case "music":
+				game.ScriptSetMusic(ParseBool(args[0]));
+				break;
+			case "screenshot":
+				host.Screenshot(args[0]);
+				continueTime = time + 0.2;
 				break;
 			case "cursor":
 			{
