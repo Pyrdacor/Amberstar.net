@@ -1,0 +1,21 @@
+# Provide food (white spell 28) gives each living party member a food ration and sparkles at their portraits like the
+# shipped program (Do_sparkle in Create_food, not in the released source code).
+waittext
+dismissall
+# Crag (white wizard) always succeeds
+join 61
+learnspell 2 White 28
+setvalue 2 usemagic 100
+setvalue 2 sp 200
+activate 2
+value 1 food
+value 2 food
+click 230 170 right
+button 4
+waitscreen SpellSelect
+spell White 28
+magicsparkles 2
+value 1 food +1
+value 2 food +1
+wait 1000
+magicsparkles 0

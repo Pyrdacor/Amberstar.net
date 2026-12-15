@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+- Screenshots with Print or Ctrl+P like in Ambermoon.net. The game area is saved as a PNG file in the folder Screenshots next to the executable (or in the user data without write permissions there).
+- Aspect ratio 4:3 in the settings for older monitors (like the DOS version): the pixels are 1.2 times higher and the window sizes are multiples of 320x240. The default stays 16:10 with square pixels.
+
+### Changed
+- The teleport spell works like in the original program: it moves the party up to 20 tiles in its direction to the farthest tile with one of the allowed grounds inside the current world map part. Before it moved the party only up to half the view onto any walkable tile.
+
+### Fixed
+- Teleport with a scroll (or another item) in the inventory no longer shows the tiles of the map in the inventory. The map is updated when the inventory is closed.
+- Provide food sparkles at the portraits of the party members like the shipped original program.
+- The game data no longer keeps savegame files open after loading them, so they can be deleted or replaced while the game runs (this made two translation tests fail on Windows).
+
 ## 1.0.0
 
 ### Added

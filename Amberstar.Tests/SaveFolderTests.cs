@@ -89,5 +89,14 @@ public sealed class SaveFolderTests : IDisposable
 
 		Assert.Equal(Path.Combine(userFolder, "AmigaGerman", "Savegame.sav"), folders.GetSavegamePath("AmigaGerman"));
 		Assert.Equal(Path.Combine(userFolder, "Settings.txt"), folders.SettingsPath);
+		Assert.Equal(Path.Combine(root, "User", "Screenshots"), folders.ScreenshotFolder);
+	}
+
+	[Fact]
+	public void ScreenshotsAreNextToTheExecutable()
+	{
+		var folders = new SaveFolders(executableFolder, userFolder);
+
+		Assert.Equal(Path.Combine(root, "Game", "Screenshots"), folders.ScreenshotFolder);
 	}
 }
