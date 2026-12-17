@@ -3,7 +3,7 @@
 | File | Content |
 | --- | --- |
 | [amberstar.pot](amberstar.pot) | The template with all English texts (created with `Amberstar.Translator extract`) |
-| [cs.po](cs.po), [cs.glyphs.txt](cs.glyphs.txt) | Czech: the map, item and puzzle texts, the names and the UI texts are translated |
+| [cs.po](cs.po), [cs.glyphs.txt](cs.glyphs.txt) | Czech: almost all texts are translated |
 | [fr.po](fr.po), [fr.glyphs.txt](fr.glyphs.txt) | French: suggestions of the Ambermoon translation (fuzzy) |
 | [pl.po](pl.po), [pl.glyphs.txt](pl.glyphs.txt) | Polish: suggestions of the Ambermoon translation (fuzzy) |
 
