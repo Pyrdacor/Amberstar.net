@@ -400,3 +400,6 @@ FodyWeavers.xsd
 # Claude Code
 .claude
 CLAUDE.md
+
+# compiled translations (the game reads the .po files)
+*.mo
