@@ -4886,7 +4886,7 @@ msgstr "JEJÍMI POSLY JSOU HADI. PŘED NĚKOLIKA TÝDNY JSEM V NOCI, NEDALEKO CH
 #: character/0036
 msgctxt "name/character"
 msgid "WINGED SNAKE"
-msgstr "OKŘÍDLENÝ PLIVAČ"
+msgstr "OKŘÍDLENÝ HAD"
 
 # From the Ambermoon translation (Monster_char.amb/039.txt). Check it and remove the fuzzy flag.
 #. Name of a monster.
@@ -6960,7 +6960,7 @@ msgstr "ŘETĚZ"
 #: map/084
 msgctxt "name/map"
 msgid "SWAMPSTATION: GUARDHOUSE"
-msgstr "STANICE V BAŽINÁCH - CHÝŠE PERSONÁLU"
+msgstr "BAŽINNÁ STANICE: STRÁŽNICE"
 
 #. Name of a map.
 #. Max. 30 characters.
@@ -6968,7 +6968,7 @@ msgstr "STANICE V BAŽINÁCH - CHÝŠE PERSONÁLU"
 #: map/085
 msgctxt "name/map"
 msgid "SWAMPSTATION: CHANNELS"
-msgstr "STANICE V BAŽINÁCH - KANALIZACE"
+msgstr "BAŽINNÁ STANICE: KANALIZACE"
 
 #. Answer of a riddle mouth: the player types it. It must be a single word and must be unique.
 #. German: WASSER
@@ -7663,7 +7663,7 @@ msgstr "PEVNOST GODSBANE - VĚŽ"
 #: map/151
 msgctxt "name/map"
 msgid "GODSBANE - RITUALROOM"
-msgstr "PEVNOST GODSBANE - RITUÁLNÍ SÁL"
+msgstr "GODSBANE - RITUÁLNÍ SÁL"
 
 #. Name of a map.
 #. Max. 30 characters.
