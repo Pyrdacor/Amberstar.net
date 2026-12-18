@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+- Czech translation by Daniel Zima as game versions for the Amiga, Atari ST and DOS (the English data with the translated texts).
+
 ## 1.1.0
 
 ### Added
