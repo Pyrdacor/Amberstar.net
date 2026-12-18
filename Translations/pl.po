@@ -17524,6 +17524,14 @@ msgctxt "program/SettingsNative"
 msgid "NATIVE"
 msgstr ""
 
+#. Text of Amberstar.net (not part of the original game). Setting (the name and the value must fit in one line). The values are 16:10 and 4:3.
+#. German: SEITENVERHÄLTNIS
+#: program/SettingsAspectRatio
+#, fuzzy
+msgctxt "program/SettingsAspectRatio"
+msgid "ASPECT RATIO"
+msgstr "PROPORCJE OBRAZU"
+
 #. Text of Amberstar.net (not part of the original game). Setting (the name and the value must fit in one line).
 #. German: LAGER-REGENERATION
 #: program/SettingsCampRegeneration

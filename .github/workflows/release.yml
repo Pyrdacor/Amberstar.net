@@ -73,8 +73,25 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
+      # the translated versions are the English data with the translation (Translations/<language>.po) and its glyphs
+      - name: Create the translated versions
+        run: |
+          for platform in Amiga ST DOS; do
+            dotnet run --project Amberstar.Translator -c Release -- create English/Amberfiles$platform Translations/cs.po Czech/Amberfiles$platform
+          done
+
       - name: Pack the game versions
-        run: dotnet run --project Amberstar.VersionPacker -c Release -- pack versions.dat
+        run: |
+          dotnet run --project Amberstar.VersionPacker -c Release -- pack versions.dat \
+            English-Amiga English Amiga English/AmberfilesAmiga \
+            English-AtariST English "Atari ST" English/AmberfilesST \
+            German-Amiga Deutsch Amiga German/AmberfilesAmiga \
+            German-AtariST Deutsch "Atari ST" German/AmberfilesST \
+            English-DOS English DOS English/AmberfilesDOS \
+            German-DOS Deutsch DOS German/AmberfilesDOS \
+            Czech-Amiga Czech Amiga Czech/AmberfilesAmiga \
+            Czech-AtariST Czech "Atari ST" Czech/AmberfilesST \
+            Czech-DOS Czech DOS Czech/AmberfilesDOS
 
       - name: Publish
         run: dotnet publish Amberstar.net -c Release -r ${{ matrix.runtime }} -p:Version="$VERSION" -o publish
