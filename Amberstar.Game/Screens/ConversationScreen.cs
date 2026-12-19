@@ -541,7 +541,6 @@ internal sealed class ConversationScreen : ItemGridScreen, IWaitForClickScreen
                 Game.ScreenHandler.PushScreen(ScreenType.ConversationDropItem);
                 break;
             case 2:
-                // TODO: Check for left items
                 Game.ScreenHandler.PopScreen();
                 break;
             case 3: // Show item
@@ -618,6 +617,19 @@ internal sealed class ConversationScreen : ItemGridScreen, IWaitForClickScreen
                 EndClickWait();
 
             return true;
+        }
+
+        if (key == Key.Escape)
+        {
+            if (ItemContainer.IsDragging)
+            {
+                AbortItemDrag();
+                return true;
+            }
+
+            // like the exit button: received items must be taken or dropped first, otherwise they would be lost
+            if (receivedItems.Count > 0)
+                return true;
         }
 
         return base.KeyDown(key, keyModifiers);
@@ -768,10 +780,17 @@ internal sealed class ConversationScreen : ItemGridScreen, IWaitForClickScreen
             case ScreenType.ConversationDropItem:
                 if (index != null)
                 {
+                    // Important items can't be dropped (Do_DIADropItem in the original).
+                    if (!receivedItems[index.Value].Item!.CanThrowAway())
+                    {
+                        ShowMessage(Message.ItemCannotBeDropped);
+                        break;
+                    }
+
                     Game.AskForConfirmation(Game.LoadMessageText(Message.ReallyDropItem), () =>
                     {
                         // The whole stack is dropped.
-                        receivedItems[index.Value].ClearItem();
+                        receivedItems.RemoveAt(index.Value);
                         ShowReceivedItems();
                         RequestButtonSetup();
                     });

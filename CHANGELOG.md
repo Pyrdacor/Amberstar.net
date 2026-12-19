@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Items which a person gives in a conversation can no longer get lost. Escape left the conversation although the exit button is disabled until all items are taken, and important items (e.g. the Amberstar piece of Firlas) could be dropped, which the original doesn't allow.
+- A conversation can be left with the exit button after a received item was dropped. The button stayed disabled.
+
 ## 1.2.0
 
 ### Added
