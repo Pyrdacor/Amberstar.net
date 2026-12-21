@@ -2,9 +2,10 @@
 
 Remake of the Amiga classic Amberstar.
 
-**Note: This is still in early development. Many things will change and be added.**
+The game can be played from the start to the end in all included versions. Only the intro and the outro of the DOS version are
+not shown yet.
 
-Ideas and feature suggestions are welcome in the issue tracker.
+Bug reports, ideas and feature suggestions are welcome in the issue tracker.
 
 See the [changelog](CHANGELOG.md) for the changes of each version.
 
