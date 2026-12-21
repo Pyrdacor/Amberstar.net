@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 ### Added
 - Leaving the loot after a battle (exit button or Escape) asks first if gold, rations or items are left, as they are lost afterwards.
