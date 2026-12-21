@@ -17302,3 +17302,10 @@ msgstr ""
 msgctxt "program/SpellHasNoEffect"
 msgid "THE SPELL HAS NO EFFECT ON {0}."
 msgstr ""
+
+#. Text of Amberstar.net (not part of the original game). Question when leaving the loot after a battle while gold, food or items are left.
+#. German: ES IST NOCH ETWAS ÜBRIG. TROTZDEM GEHEN?
+#: program/LootLeftBehind
+msgctxt "program/LootLeftBehind"
+msgid "SOME THINGS ARE LEFT. LEAVE ANYWAY?"
+msgstr ""

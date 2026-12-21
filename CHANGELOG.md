@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- Leaving the loot after a battle (exit button or Escape) asks first if gold, rations or items are left, as they are lost afterwards.
+- A savegame can be loaded during a battle: the free button left of Ok shows the list of the savegames, F9 loads the quick savegame. Both work between the battle rounds.
+
 ### Fixed
 - Items which a person gives in a conversation can no longer get lost. Escape left the conversation although the exit button is disabled until all items are taken, and important items (e.g. the Amberstar piece of Firlas) could be dropped, which the original doesn't allow.
 - A conversation can be left with the exit button after a received item was dropped. The button stayed disabled.

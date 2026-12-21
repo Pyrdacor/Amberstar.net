@@ -79,10 +79,10 @@ partial class Game
 			ShowTextMessage(TextManager.ToGameCharacters(GetProgramText(ProgramText.GameSaved)));
 			return;
 		}
-        else if (key == Key.F9 && HasSavegame && ScreenHandler.ActiveScreen is IMapScreen)
+        // quick load (also between the rounds of a battle)
+        else if (key == Key.F9 && HasSavegame && ScreenHandler.ActiveScreen is IMapScreen or BattleScreen { Executing: false, WaitingForClick: false })
         {
-            // quick load
-            LoadGameAndContinue();
+            TryLoadGameAndContinue(null);
             return;
         }
 

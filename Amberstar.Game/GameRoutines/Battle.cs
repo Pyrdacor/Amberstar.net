@@ -260,7 +260,11 @@ partial class Game
 	/// </summary>
 	void FinishBattle()
 	{
-		var battle = CurrentBattle!;
+		// the battle was aborted (a savegame was loaded)
+		if (CurrentBattle == null)
+			return;
+
+		var battle = CurrentBattle;
 		CurrentBattle = null;
 		var mapCharacter = battleMapCharacter;
 		battleMapCharacter = null;
@@ -393,6 +397,17 @@ partial class Game
 			ScreenHandler.PushScreen(ScreenType.MainMenu);
 		else
 			Teleport(1 + State.PartyPosition.X, 1 + State.PartyPosition.Y, State.PartyDirection, State.MapIndex, true, true);
+	}
+
+	/// <summary>
+	/// Forgets the battle and its loot without finishing it (e.g. when a savegame is loaded during the battle).
+	/// </summary>
+	void AbortBattle()
+	{
+		CurrentBattle = null;
+		battleMapCharacter = null;
+		battleEvent = null;
+		CurrentLoot = null;
 	}
 
 	void ResetGameState()

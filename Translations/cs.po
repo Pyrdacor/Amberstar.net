@@ -19025,3 +19025,10 @@ msgstr "{0} BYL SPÁLEN NA POPEL."
 msgctxt "program/SpellHasNoEffect"
 msgid "THE SPELL HAS NO EFFECT ON {0}."
 msgstr "KOUZLO NEMÁ NA {0} ŽÁDNÝ ÚČINEK."
+
+#. Text of Amberstar.net (not part of the original game). Question when leaving the loot after a battle while gold, food or items are left.
+#. German: ES IST NOCH ETWAS ÜBRIG. TROTZDEM GEHEN?
+#: program/LootLeftBehind
+msgctxt "program/LootLeftBehind"
+msgid "SOME THINGS ARE LEFT. LEAVE ANYWAY?"
+msgstr "NĚCO JEŠTĚ ZBÝVÁ. PŘESTO ODEJÍT?"

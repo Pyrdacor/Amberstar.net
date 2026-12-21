@@ -247,13 +247,28 @@ partial class Game
 		catch (Exception ex) when (ex is InvalidDataException or IOException or AmberException or IndexOutOfRangeException or ArgumentException)
 		{
 			ResetGameState();
-			ShowTextMessage(UI.TextManager.ToGameCharacters(GetProgramText(ProgramText.SavegameNotLoaded)));
+
+			var message = UI.TextManager.ToGameCharacters(GetProgramText(ProgramText.SavegameNotLoaded));
+
+			// the battle can't go on with the reset party, so it is left as well
+			if (CurrentBattle != null)
+			{
+				AbortBattle();
+				ScreenHandler.ClearAllScreens();
+				ShowTextMessage(message, () => Teleport(1 + State.PartyPosition.X, 1 + State.PartyPosition.Y, State.PartyDirection, State.MapIndex, true, true));
+			}
+			else
+			{
+				ShowTextMessage(message);
+			}
 		}
 	}
 
 	internal void LoadGameAndContinue(string? path = null)
 	{
 		LoadGame(path);
+		// a battle (if any) is left without its end (no experience, loot or flight)
+		AbortBattle();
 		ScreenHandler.ClearAllScreens();
 		Teleport(1 + State.PartyPosition.X, 1 + State.PartyPosition.Y, State.PartyDirection, State.MapIndex, true, true);
 	}

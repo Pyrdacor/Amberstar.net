@@ -38,6 +38,9 @@ internal sealed class LootScreen : ItemGridScreen, IWaitForClickScreen
 
 	public override bool Transparent { get; } = false;
 
+	// Escape leaves the loot like the exit button (with the question for left things)
+	public override bool CloseOnEscape { get; } = false;
+
 	internal override byte ButtonGridPaletteIndex => Game?.PaletteIndexProvider.Get80x80ImagePaletteIndex(Image80x80.OpenChest) ?? 0;
 
 	internal override ItemContainer[] ItemContainers => itemSlots;
@@ -169,7 +172,7 @@ internal sealed class LootScreen : ItemGridScreen, IWaitForClickScreen
 				UpdateItems();
 				break;
 			case ExitButtonIndex:
-				Game.ScreenHandler.PopScreen();
+				Leave();
 				break;
 			case ExamineButtonIndex:
 				Game.ScreenHandler.PushScreen(ScreenType.ChestExamineItem);
@@ -187,6 +190,23 @@ internal sealed class LootScreen : ItemGridScreen, IWaitForClickScreen
 				break;
 		}
 	}
+
+	/// <summary>
+	/// Leaves the loot. If gold, food or items are left, the player is asked first,
+	/// as everything left behind is lost.
+	/// </summary>
+	void Leave()
+	{
+		if (items.Count == 0 && gold == 0 && food == 0)
+			Game.ScreenHandler.PopScreen();
+		else
+			Game.AskForConfirmation(TextManager.ToGameCharacters(Game.GetProgramText(ProgramText.LootLeftBehind)), () => Game.ScreenHandler.PopScreen());
+	}
+
+	/// <summary>
+	/// Leaves the loot without the question (used by scenario scripts).
+	/// </summary>
+	internal void ScriptLeave() => Game.ScreenHandler.PopScreen();
 
 	void UpdateItems()
 	{
@@ -262,6 +282,23 @@ internal sealed class LootScreen : ItemGridScreen, IWaitForClickScreen
 		UpdateItems();
 
 		return given;
+	}
+
+	public override bool KeyDown(Key key, KeyModifiers keyModifiers)
+	{
+		if (key == Key.Escape && keyModifiers == KeyModifiers.None)
+		{
+			if (waitForClick)
+				HideMessage();
+			else if (givenItemIndex != null)
+				GiveItem(0);
+			else
+				Leave();
+
+			return true;
+		}
+
+		return base.KeyDown(key, keyModifiers);
 	}
 
 	public override bool MouseDown(Position position, MouseButtons buttons, KeyModifiers keyModifiers)

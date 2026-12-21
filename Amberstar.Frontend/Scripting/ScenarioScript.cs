@@ -44,7 +44,7 @@ using G = Game.Game;
 ///   battlecell &lt;x&gt; &lt;y&gt; [name|empty] print or check the participant at a 0-based battle field cell
 ///   battleresult [result]     print or check the battle result (Ongoing, Won, PartyFled, PartyDefeated, none)
 ///   leavebattle               leave the shown battle as if the party fled (closeall does this as well)
-///   (closeall also leaves the outro without restarting the game)
+///   (closeall also leaves the outro without restarting the game and the loot without the question for left things)
 ///   startbattle &lt;group&gt;       start a battle against a monster group without the request
 ///   loot [gold food items]    print or check the gold, food and item count of the shown loot
 ///   lootgive &lt;slot&gt;           give the item chosen with the give button of the loot to a party member
@@ -95,6 +95,7 @@ using G = Game.Game;
 ///   dismissmembers            open the window to dismiss party members
 ///   savefolder &lt;path&gt;         use another folder for the savegames
 ///   saveslot &lt;slot&gt;           save the game to a savegame slot (1-30)
+///   loadentry &lt;index&gt;         load the savegame of a 0-based entry of the shown load list (the newest first)
 ///   mainmenu                  open the main menu (a game shows it only outside of scripts)
 ///   mainmenuselect &lt;index&gt;    choose an entry of the main menu (0: continue, 1: new game, 2: load, 3: quit)
 ///   charactercreator          open the character editor (a new game shows it only outside of scripts)
@@ -795,6 +796,21 @@ public sealed class ScenarioScript
 			case "saveslot":
 				game.SaveGame(game.ScriptSavegameSlotPath(Arg(0)));
 				break;
+			case "loadentry":
+			{
+				int? count = game.ScriptLoadGameSlotCount;
+				int index = Arg(0);
+
+				if (count == null)
+					Report(false, $"no load list is shown: {game.ScriptState()}");
+				else if (index < 0 || index >= count)
+					Report(false, $"the load list has {count} entries");
+				else
+					game.ScriptSelectLoadGameEntry(index);
+
+				continueTime = time + 1;
+				break;
+			}
 			case "mainmenu":
 				game.ScriptShowMainMenuAgain();
 				continueTime = time + 1;
@@ -1291,6 +1307,8 @@ public sealed class ScenarioScript
 			game.ScriptLeaveBattle();
 		else if (game.ScriptActiveScreen == "Outro")
 			game.ScriptLeaveOutro();
+		else if (game.ScriptActiveScreen == "Loot")
+			game.ScriptLeaveLoot();
 		else if (game.ScriptActiveScreen is not ("Map2D" or "Map3D"))
 			PressKey(game, Key.Escape);
 	}

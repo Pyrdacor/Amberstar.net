@@ -1,0 +1,59 @@
+# A savegame can be loaded during a battle: the load button shows the list of the savegames, F9 loads the last savegame.
+waittext
+dismissall
+song 6
+# --- without savegames nothing can be loaded
+startbattle 1
+waitscreen Battle
+buttonenabled 1 0
+key F9
+wait 100
+screen Battle
+leavebattle
+waitidle
+# --- save, then change the gold and load the savegame of the list during a battle
+setvalue 1 gold 123
+saveslot 3
+setvalue 1 gold 999
+startbattle 1
+waitscreen Battle
+song 16
+buttonenabled 1 1
+button 1
+waitscreen LoadGame
+loadentry 0
+waitidle
+value 1 gold 123
+song 6
+battleresult none
+# --- a new battle after loading is won as usual
+setvalue 1 hp 300
+setvalue 1 attack 100
+startbattle 1
+waitscreen Battle
+battleaction parry
+battleround
+battleaction attack 2 2
+battleround
+battleaction attack 2 2
+battleround
+battleresult Won
+waittext
+dismiss
+waitscreen Loot
+loot 3 1 0
+closeall
+# --- F9 loads the quick savegame between the battle rounds
+setvalue 1 gold 456
+key F7
+dismissall
+setvalue 1 gold 999
+startbattle 1
+waitscreen Battle
+battleaction parry
+battleround
+key F9
+waitidle
+value 1 gold 456
+battleresult none
+song 6

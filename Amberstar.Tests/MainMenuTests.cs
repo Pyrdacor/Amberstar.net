@@ -1,4 +1,5 @@
 using Amberstar.Frontend;
+using Amberstar.Frontend.Scripting;
 
 namespace Amberstar.Tests;
 
@@ -95,6 +96,20 @@ public class MainMenuTests
 		game.Game.ScriptSelectMainMenuEntry(ContinueEntry);
 		game.Step(120);
 		Assert.Equal("TextBox", game.Game.ScriptActiveScreen);
+	}
+
+	[Fact]
+	public void ADamagedSavegameInABattleLeavesTheBattle()
+	{
+		using var game = new HeadlessGame(TestData.GetDataPath("German/AmberfilesST"));
+		Directory.CreateDirectory(Path.GetDirectoryName(game.Game.SavegamePath)!);
+		File.WriteAllBytes(game.Game.SavegamePath!, [1, 2, 3, 4, 5, 6, 7, 8]);
+
+		// F9 loads the damaged quick savegame between the rounds: the message is shown and the battle is left
+		var result = game.RunScript(new ScenarioScript(["waittext", "dismissall", "startbattle 1", "waitscreen Battle", "key F9", "wait 200",
+			"screen TextBox", "dismissall", "battleresult none"], _ => { }), output: _ => { });
+		Assert.True(result.Success, game.Game.ScriptState());
+		Assert.True(game.Game.ScriptIdle, game.Game.ScriptState());
 	}
 
 	[Fact]

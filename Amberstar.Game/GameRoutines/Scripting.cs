@@ -747,6 +747,11 @@ partial class Game
 	public void ScriptLeaveBattle() => (ScreenHandler.ActiveScreen as BattleScreen)?.ScriptLeave();
 
 	/// <summary>
+	/// Leaves the loot after a battle without the question for left things.
+	/// </summary>
+	public void ScriptLeaveLoot() => (ScreenHandler.ActiveScreen as LootScreen)?.ScriptLeave();
+
+	/// <summary>
 	/// Leaves the outro without starting the game again.
 	/// </summary>
 	public void ScriptLeaveOutro()

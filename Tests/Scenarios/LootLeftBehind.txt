@@ -1,0 +1,51 @@
+# Leaving the loot of a battle while gold, food or items are left asks first, an empty loot is left directly.
+waittext
+dismissall
+setvalue 1 hp 300
+setvalue 1 attack 100
+startbattle 1
+waitscreen Battle
+battleaction parry
+battleround
+battleaction attack 2 2
+battleround
+battleaction attack 2 2
+battleround
+battleresult Won
+waittext
+dismiss
+waitscreen Loot
+loot 3 1 0
+# --- the exit button asks, no stays in the loot
+cleartexts
+button 2
+waitscreen Confirmation
+textshown NOCH ETWAS
+no
+wait 100
+screen Loot
+loot 3 1 0
+# --- escape asks as well, yes leaves the loot
+key Escape
+waitscreen Confirmation
+yes
+waitidle
+value 1 gold
+# --- a second battle: everything is taken, so the loot is left without the question
+startbattle 1
+waitscreen Battle
+battleaction parry
+battleround
+battleaction attack 2 2
+battleround
+battleaction attack 2 2
+battleround
+battleresult Won
+waittext
+dismiss
+waitscreen Loot
+button 8
+button 7
+loot 0 0 0
+key Escape
+waitidle

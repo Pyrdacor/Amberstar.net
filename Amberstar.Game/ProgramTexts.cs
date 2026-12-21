@@ -30,6 +30,7 @@ public enum ProgramText
 	CrumbledToDust,
 	BurnedToAshes,
 	SpellHasNoEffect,
+	LootLeftBehind,
 }
 
 public static class ProgramTexts
@@ -65,5 +66,6 @@ public static class ProgramTexts
 			{ ProgramText.CrumbledToDust, ("{0} HAS CRUMBLED TO DUST.", "{0} IST ZU STAUB ZERFALLEN.", "Spell hint, {0} is the name of the party member.") },
 			{ ProgramText.BurnedToAshes, ("{0} HAS BEEN BURNED TO ASHES.", "{0} IST ZU ASCHE VERBRANNT.", "Spell hint, {0} is the name of the party member.") },
 			{ ProgramText.SpellHasNoEffect, ("THE SPELL HAS NO EFFECT ON {0}.", "DER SPRUCH WIRKT BEI {0} NICHT.", "Spell hint, {0} is the name of the party member.") },
+			{ ProgramText.LootLeftBehind, ("SOME THINGS ARE LEFT. LEAVE ANYWAY?", "ES IST NOCH ETWAS ÜBRIG. TROTZDEM GEHEN?", "Question when leaving the loot after a battle while gold, food or items are left.") },
 		};
 }

@@ -30,6 +30,7 @@ internal sealed class BattleScreen : ButtonGridScreen, IWaitForClickScreen
 	}
 
 	const int FleeButtonIndex = 0;
+	const int LoadButtonIndex = 1;
 	const int OkButtonIndex = 2;
 	const int MoveButtonIndex = 3;
 	const int SlowButtonIndex = 4;
@@ -251,7 +252,8 @@ internal sealed class BattleScreen : ButtonGridScreen, IWaitForClickScreen
 	protected override void SetupButtons(ButtonGrid buttonGrid)
 	{
 		buttonGrid.SetButton(FleeButtonIndex, ButtonType.Flee);
-		buttonGrid.SetButton(1, ButtonType.Empty);
+		// not part of the original: a savegame can be loaded during the battle
+		buttonGrid.SetButton(LoadButtonIndex, ButtonType.Load);
 		buttonGrid.SetButton(OkButtonIndex, ButtonType.Ok);
 		buttonGrid.SetButton(MoveButtonIndex, ButtonType.PartyPositions);
 		buttonGrid.SetButton(SlowButtonIndex, ButtonType.Play);
@@ -264,6 +266,7 @@ internal sealed class BattleScreen : ButtonGridScreen, IWaitForClickScreen
 		int slot = ActiveSlot;
 
 		buttonGrid.EnableButton(OkButtonIndex, input);
+		buttonGrid.EnableButton(LoadButtonIndex, input && Game.GetSavegameSlots().Count != 0);
 		buttonGrid.EnableButton(FleeButtonIndex, input && battle!.CanFlee(slot));
 		buttonGrid.EnableButton(MoveButtonIndex, input && battle!.CanMove(slot));
 		buttonGrid.EnableButton(AttackButtonIndex, input && battle!.CanAttack(slot));
@@ -287,6 +290,9 @@ internal sealed class BattleScreen : ButtonGridScreen, IWaitForClickScreen
 		{
 			case FleeButtonIndex:
 				SetAction(slot, new(BattleActionType.Flee));
+				break;
+			case LoadButtonIndex:
+				Game.ScreenHandler.PushScreen(ScreenType.LoadGame);
 				break;
 			case OkButtonIndex:
 				ExecuteRound();
