@@ -40,6 +40,9 @@ public class GameVersionTests
 			var folderAssetProvider = TestData.CreateAssetProvider(Versions[i].Folder);
 			Assert.Equal(folderAssetProvider.MapLoader.LoadAllMaps().Count, assetProvider.MapLoader.LoadAllMaps().Count);
 			Assert.Equal(folderAssetProvider.OutroData != null, assetProvider.OutroData != null);
+			// the DOS version has the intro and the outro in their own archives
+			Assert.Equal(Versions[i].LegacyPlatform == LegacyPlatform.Dos, assetProvider.DosIntro != null);
+			Assert.Equal(Versions[i].LegacyPlatform == LegacyPlatform.Dos, assetProvider.DosOutro != null);
 		}
 	}
 

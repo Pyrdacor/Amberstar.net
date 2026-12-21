@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- The intro and the outro of the DOS version. The intro shows the logo of Thalion and the title picture, zooms in the logo of the game and shows the credits with the music, like INTRO.EXE. The outro shows the throne room with the party and the balcony with the dragon, like ENDGAME.EXE. Any key or the mouse button continues.
+
 ## 1.3.0
 
 ### Added

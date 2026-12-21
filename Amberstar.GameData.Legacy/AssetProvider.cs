@@ -175,6 +175,8 @@ public class AssetProvider : IAssetProvider
     readonly Lazy<IOutroData?> outroData;
     readonly Lazy<IIntroData?> introData;
     readonly Lazy<IThalionLogo?> thalionLogo;
+    readonly Lazy<IDosCutscene?> dosIntro;
+    readonly Lazy<IDosOutro?> dosOutro;
 
     private ProgramData Data => programData.Value;
 	public ITextLoader TextLoader => textLoader.Value;
@@ -204,6 +206,8 @@ public class AssetProvider : IAssetProvider
     public IOutroData? OutroData => outroData.Value;
     public IIntroData? IntroData => introData.Value;
     public IThalionLogo? ThalionLogo => thalionLogo.Value;
+    public IDosCutscene? DosIntro => dosIntro.Value;
+    public IDosOutro? DosOutro => dosOutro.Value;
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
     public AssetProvider(IReadOnlyFileSystem fileSystem)
@@ -276,6 +280,9 @@ public class AssetProvider : IAssetProvider
         outroData = new(LoadOutroData);
         introData = new(LoadIntroData);
         thalionLogo = new(LoadThalionLogo);
+        // the data is loaded when they are started
+        dosIntro = new(() => dosData != null && fileSystem.GetFile(Dos.DosIntro.ArchiveName) != null ? new Dos.DosIntro(dosData) : null);
+        dosOutro = new(() => dosData != null && fileSystem.GetFile(Dos.DosOutro.ArchiveName) != null ? new Dos.DosOutro(dosData) : null);
     }
 
 	/// <summary>

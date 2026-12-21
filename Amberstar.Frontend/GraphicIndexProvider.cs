@@ -27,6 +27,7 @@ namespace Amberstar.Frontend
 		Dictionary<char, int> outroGlyphIndices,
 		Dictionary<IntroGraphic, int> introGraphicOffsets,
 		int thalionLogoIndex,
+		int dosCutsceneIndex,
 		int? loadingScreenIndex,
 		int characterCreatorPortraitOffset,
 		int characterCreatorButtonOffset,
@@ -75,6 +76,8 @@ namespace Amberstar.Frontend
 		public int GetIntroGraphicIndex(IntroGraphic graphic, int frame = 0) => introGraphicOffsets[graphic] + frame;
 
 		public int GetThalionLogoIndex() => thalionLogoIndex;
+
+		public int GetDosCutsceneIndex() => dosCutsceneIndex;
 
 		public int? GetLoadingScreenIndex() => loadingScreenIndex;
 

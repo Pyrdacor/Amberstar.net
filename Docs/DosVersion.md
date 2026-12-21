@@ -11,6 +11,9 @@ The DOS version has the same game data as the Atari ST version, but stored diffe
 - The German data of the published installer had 4 damaged disk tracks (MAP_DATA.026-028, SPRBLOCK.022-023, ROW001.019,
   ENDANI_1.PIX). They were repaired with the equal entries of the English data.
 
+The intro (INTRO.EXE, INTRO.VGA) and the outro (ENDGAME.EXE, ENDGAME.VGA) are separate programs. They are described
+in Intro.md and Outro.md.
+
 ## Program (GAME.EXE)
 - Turbo Pascal 7. The program starts with a call of the system unit, which loads the data segment (mov dx,segment).
 - DS:058E altar puzzle (text indices, piece order, count, 12 x and 12 y positions, names as string[12]; no signs),

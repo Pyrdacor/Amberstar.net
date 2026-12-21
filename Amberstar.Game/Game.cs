@@ -115,10 +115,10 @@ public partial class Game : IDisposable
 
     void StartIntroOrGame()
     {
-        // The original starts with the logo of Thalion and the intro (separate programs).
+        // The original starts with the logo of Thalion and the intro (separate programs, the DOS intro shows the logo).
         if (Configuration.ShowIntro && AssetProvider.ThalionLogo != null)
             ScreenHandler.PushScreen(ScreenType.ThalionLogo);
-        else if (Configuration.ShowIntro && AssetProvider.IntroData != null)
+        else if (Configuration.ShowIntro && (AssetProvider.IntroData != null || AssetProvider.DosIntro != null))
             ScreenHandler.PushScreen(ScreenType.Intro);
         else
             StartGame();

@@ -310,4 +310,131 @@ public class DosDataTests
 			Assert.Equal(tileset.Graphics.Select(g => g.GetData()), dosTileset.Graphics.Select(g => g.GetData()));
 		}
 	}
+
+	const long Second = 1_000_000;
+
+	[Theory]
+	[InlineData("German/AmberfilesDOS", 19)]
+	[InlineData("English/AmberfilesDOS", 18)]
+	public void DosIntroShowsTheCredits(string folder, int pageCount)
+	{
+		var intro = TestData.CreateAssetProvider(folder).DosIntro;
+
+		Assert.NotNull(intro);
+		Assert.NotNull(intro.Music);
+		var texts = new List<string>();
+		intro.TextShown += texts.Add;
+		intro.Reset();
+
+		// the logo of Thalion, the title picture and the stone background fade in and out, then the music starts
+		intro.Advance(34 * Second);
+		Assert.False(intro.MusicPlaying);
+		Assert.Empty(texts);
+		intro.Advance(2 * Second);
+		Assert.True(intro.MusicPlaying);
+
+		// the logo zooms in, then the credits repeat (the end of the text gives an empty page)
+		intro.Advance(170 * Second);
+		Assert.True(texts.Count > pageCount);
+		Assert.Contains("Karsten Köper", texts[0]);
+		Assert.Contains("Thalion", texts[pageCount - 1]);
+		Assert.Equal(texts[0], texts[pageCount]);
+		Assert.False(intro.Finished);
+
+		// a key ends the credits with a black screen
+		intro.KeyPressed();
+		intro.Advance(Second);
+		Assert.True(intro.Finished);
+		Assert.False(intro.MusicPlaying);
+		Assert.Equal((IDosCutscene.Width, IDosCutscene.Height), (intro.Frame.Width, intro.Frame.Height));
+		Assert.All(intro.Frame.GetData().Where((_, index) => index % 4 != 3), component => Assert.Equal(0, component));
+	}
+
+	[Theory]
+	[MemberData(nameof(DosFolders))]
+	public void KeysSkipTheDosIntro(string folder)
+	{
+		var intro = TestData.CreateAssetProvider(folder).DosIntro!;
+		var texts = new List<string>();
+		intro.TextShown += texts.Add;
+		intro.Reset();
+
+		// a key ends the logo of Thalion and the title picture after they faded in
+		intro.Advance(Second);
+		intro.KeyPressed();
+		intro.Advance(3 * Second);
+		int frame = intro.FrameCounter;
+		intro.KeyPressed();
+		intro.Advance(3 * Second);
+		Assert.NotEqual(frame, intro.FrameCounter);
+		Assert.True(intro.MusicPlaying);
+
+		// a key during the zoom ends the intro without the credits
+		intro.KeyPressed();
+		intro.Advance(Second);
+		Assert.True(intro.Finished);
+		Assert.Empty(texts);
+	}
+
+	[Theory]
+	[InlineData("German/AmberfilesDOS", "Lordkanzler Karwain", "Bernstein-Triologie")]
+	[InlineData("English/AmberfilesDOS", "Lord Karwain says", "ambertrilogy")]
+	public void DosOutroShowsTheThroneRoomAndTheBalcony(string folder, string firstText, string lastText)
+	{
+		var outro = TestData.CreateAssetProvider(folder).DosOutro;
+
+		Assert.NotNull(outro);
+		Assert.NotNull(outro.Music);
+		var texts = new List<string>();
+		outro.TextShown += texts.Add;
+		outro.SetPartyFigures([DosOutroFigure.None, DosOutroFigure.None, DosOutroFigure.None, DosOutroFigure.None, DosOutroFigure.None, DosOutroFigure.None]);
+		outro.Reset();
+		outro.Advance(Second);
+		var emptyThroneRoom = outro.Frame.GetData();
+
+		// the party stands in front of the chancellor
+		outro.SetPartyFigures([DosOutroFigure.Armoured, DosOutroFigure.Robed, DosOutroFigure.SmallHorned, DosOutroFigure.Robed, DosOutroFigure.None, DosOutroFigure.Armoured]);
+		texts.Clear();
+		outro.Reset();
+		outro.Advance(Second);
+		Assert.NotEqual(emptyThroneRoom, outro.Frame.GetData());
+		Assert.True(outro.MusicPlaying);
+
+		// the chancellor waits for a key, stands up and speaks again
+		outro.Advance(60 * Second);
+		Assert.StartsWith(firstText, Assert.Single(texts));
+		outro.KeyPressed();
+		outro.Advance(Second);
+		Assert.Equal(2, texts.Count);
+
+		// the next key fades out, the balcony follows (keys are ignored until the dragon has passed)
+		outro.KeyPressed();
+		outro.Advance(2 * Second);
+		Assert.Equal(3, texts.Count);
+		outro.KeyPressed();
+		outro.Advance(10 * Second);
+		Assert.Equal(3, texts.Count);
+		outro.Advance(5 * Second);
+		Assert.Equal(4, texts.Count);
+		Assert.Contains(lastText, texts[3]);
+		Assert.False(outro.Finished);
+
+		outro.KeyPressed();
+		outro.Advance(Second);
+		Assert.True(outro.Finished);
+		Assert.False(outro.MusicPlaying);
+	}
+
+	[Fact]
+	public void DosOutroFiguresDependOnTheClass()
+	{
+		Assert.Equal(DosOutroFigure.Armoured, IDosOutro.GetFigure(Class.Warrior, 0, MentalCondition.None));
+		Assert.Equal(DosOutroFigure.Armoured, IDosOutro.GetFigure(Class.Ranger, 0, MentalCondition.Blind));
+		Assert.Equal(DosOutroFigure.SmallHorned, IDosOutro.GetFigure(Class.Thief, 0, MentalCondition.None));
+		Assert.Equal(DosOutroFigure.SmallHorned, IDosOutro.GetFigure(Class.Monk, 0, MentalCondition.None));
+		Assert.Equal(DosOutroFigure.Robed, IDosOutro.GetFigure(Class.GrayWizzard, 0, MentalCondition.None));
+		// spell points give the robe, overloaded members are not shown
+		Assert.Equal(DosOutroFigure.Robed, IDosOutro.GetFigure(Class.Paladin, 10, MentalCondition.None));
+		Assert.Equal(DosOutroFigure.None, IDosOutro.GetFigure(Class.Warrior, 0, MentalCondition.Overloaded));
+	}
 }

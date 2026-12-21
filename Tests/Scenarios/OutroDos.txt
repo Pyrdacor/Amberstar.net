@@ -1,0 +1,32 @@
+#! data German/AmberfilesDOS
+# The outro of the DOS version (ENDGAME.EXE): the chancellor speaks in the throne room until a key is pressed, stands up
+# and speaks again. The next key leads to the balcony. Keys are ignored until the dragon has passed and the last text
+# is shown, then a key ends the outro and the game starts again.
+waittext
+dismissall
+cleartexts
+teleport 151 11 18
+waitscreen Outro
+# --- the texts of the chancellor
+wait 5000
+textshown LORDKANZLER KARWAIN
+notextshown BALKON
+key Space
+wait 1000
+textshown DEN BALKON GEHEN
+key Space
+wait 2000
+# --- the balcony
+textshown FRIEDEN UND GLÜCK
+key Space
+wait 8000
+screen Outro
+notextshown DRITTE MOND
+wait 6000
+textshown DRITTE MOND
+textshown BERNSTEIN-TRIOLOGIE
+key Space
+wait 3000
+# --- the game starts again (there is no savegame in the tests)
+screen Map2D
+map 65

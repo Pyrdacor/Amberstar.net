@@ -43,4 +43,12 @@ public interface IAssetProvider : Amber.Assets.Common.IAssetProvider
 	/// The logo of Thalion or null if it was not found (THALION.68K).
 	/// </summary>
 	IThalionLogo? ThalionLogo { get; }
+	/// <summary>
+	/// The intro of the DOS version or null if it was not found (INTRO.VGA). It also shows the logo of Thalion.
+	/// </summary>
+	IDosCutscene? DosIntro { get; }
+	/// <summary>
+	/// The outro of the DOS version or null if it was not found (ENDGAME.VGA).
+	/// </summary>
+	IDosOutro? DosOutro { get; }
 }

@@ -40,6 +40,11 @@ public interface IGraphicIndexProvider
 	/// </summary>
 	int GetThalionLogoIndex();
 	/// <summary>
+	/// Gets the texture index of the frame of the DOS intro or outro (in the layer for true color pictures, it is
+	/// updated with each frame).
+	/// </summary>
+	int GetDosCutsceneIndex();
+	/// <summary>
 	/// Gets the texture index of the loading screen (the dwarf) or null if it is not available.
 	/// </summary>
 	int? GetLoadingScreenIndex();

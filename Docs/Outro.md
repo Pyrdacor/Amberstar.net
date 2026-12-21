@@ -56,7 +56,28 @@ The outro is not part of the released source code. The game and the outro were d
 - The moon of the English versions is 7 blocks wide at x 110 (9 blocks at x 94 in the German versions). The size and
   position are read from the code.
 
+## DOS (ENDGAME.EXE and ENDGAME.VGA)
+- The outro event of GAME.EXE writes a figure for each party slot into memory of the loader and quits. Then the loader
+  AMBERSTA.EXE starts ENDGAME.EXE and returns to DOS afterwards. The figure is 0 for empty slots and members with a
+  mental condition byte of at least $20 (overloaded, fled), 2 (robed) for members with spell points, else by the class:
+  1 (armoured) for none, warrior, paladin and ranger, 3 (small horned) for thief and monk, 2 for the others. The
+  figures of the first 2 slots are swapped, so the hero stands in the middle.
+- ENDGAME.EXE (Turbo Pascal 7) draws one step per timer tick (18.2 per second) into mode X pages. The pictures appear
+  without fading, the music ENDE.MDI starts with the throne room and repeats. Only the keyboard is read.
+- Throne room (0000:0AB4, ENDSEQ_2.PIX): the torches (ENDANI_7 frames 1-6) change every 2 steps, a bird (ENDANI_8)
+  flies behind the windows. The chancellor and the figures (tables at DS:0002-001F) are drawn with the first text.
+  A key lets the chancellor stand up (6 steps) while the hero turns, then the second text is shown. The next key fades
+  out (16 steps of 4 vertical retraces).
+- Balcony (0000:154D, ENDE__2.PIX): the dragon (ENDANI_2-4, 1.5 pixels per step) and the eagle (ENDANI_6, 1 pixel per
+  step) fly by, the 3 people (ENDANI_1) turn their heads towards the dragon. When it has passed (after 234 steps)
+  the last text is shown and the third moon glows red. The logo (AMB_END.PIX, "END" or "ENDE") appears when the eagle
+  has passed. Keys are ignored before the last text, then a key fades out.
+- The texts (ENDGAME.ENC, coded like INTRO.ENC, see the intro) are drawn with SPHINX.FNT in color $40 with a shadow
+  in color $41. Characters without a glyph (a tab in the German text) are skipped.
+
 ## Port
 - `OutroData` loads the data, `OutroScreen` shows it. The palettes fade like the original (fade in: each color channel
   is increased by 1 per step up to its value, fade out: decreased by 1 per step).
 - After the outro the game starts again (savegame or new game) instead of returning to the desktop.
+- `DosOutro` simulates ENDGAME.EXE and gives the shown frames, `DosCutsceneScreen` shows them and sets the figures of the
+  party. The mouse button continues like a key.

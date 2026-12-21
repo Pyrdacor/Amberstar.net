@@ -756,7 +756,7 @@ partial class Game
 	/// </summary>
 	public void ScriptLeaveOutro()
 	{
-		if (ScreenHandler.ActiveScreen is OutroScreen)
+		if (ScreenHandler.ActiveScreen?.Type == ScreenType.Outro)
 			ScreenHandler.PopScreen();
 	}
 

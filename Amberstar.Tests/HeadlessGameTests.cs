@@ -87,6 +87,27 @@ public sealed class HeadlessGameTests
 	}
 
 	[Fact]
+	public void DosIntroShowsTheCreditsAndStartsTheGame()
+	{
+		using var game = new HeadlessGame(TestData.GetDataPath(Path.Combine("German", "AmberfilesDOS")), showIntro: true);
+
+		// the intro shows the logo of Thalion and the title picture (a key ends them after they faded in)
+		Assert.True(game.StepUntil(() => game.Game.ScriptActiveScreen == "Intro"), game.Game.ScriptState());
+		game.Step(90);
+		game.Game.KeyDown(Amberstar.Game.Key.Space, Amberstar.Game.KeyModifiers.None);
+		game.Step(180);
+		Assert.Equal("Intro", game.Game.ScriptActiveScreen);
+		game.Game.MouseDown(new(160, 100), Amberstar.Game.MouseButtons.Left, Amberstar.Game.KeyModifiers.None);
+		// the logo of the game zooms in, then the credits follow
+		Assert.True(game.StepUntil(() => game.Game.ScriptShownTexts.Count == 1, 600), game.Game.ScriptState());
+		Assert.Contains("Karsten Köper", game.Game.ScriptShownTexts[0]);
+		// any key ends the intro and the game starts with the graveyard text
+		game.Game.KeyDown(Amberstar.Game.Key.Enter, Amberstar.Game.KeyModifiers.None);
+		Assert.True(game.StepUntil(() => game.Game.ScriptActiveScreen == "PictureText", 600), game.Game.ScriptState());
+		Assert.Equal(65, game.Game.ScriptMapIndex);
+	}
+
+	[Fact]
 	public void AmigaEscapeSkipsTheIntro()
 	{
 		using var game = new HeadlessGame(TestData.GetDataPath(Path.Combine("English", "AmberfilesAmiga")), showIntro: true);

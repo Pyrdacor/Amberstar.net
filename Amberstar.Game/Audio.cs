@@ -112,8 +112,8 @@ partial class Game
             {
                 audioStream = songIndex switch
                 {
-                    OutroSong => new AudioStream(AssetProvider.OutroData!.Music!),
-                    IntroSong => new AudioStream(AssetProvider.IntroData!.Music!),
+                    OutroSong => new AudioStream(AssetProvider.OutroData?.Music ?? AssetProvider.DosOutro!.Music!),
+                    IntroSong => new AudioStream(AssetProvider.IntroData?.Music ?? AssetProvider.DosIntro!.Music!),
                     > ThalionLogoSong => new AudioStream(AssetProvider.ThalionLogo!.GetSong(songIndex - ThalionLogoSong)),
                     _ => new AudioStream(AssetProvider, AssetProvider.SongLoader.GetMusicIndex(songIndex), 0)
                 };

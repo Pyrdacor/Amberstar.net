@@ -430,6 +430,13 @@ namespace Amberstar.Frontend
 				thalionLogoIndex = graphics.Count;
 				graphics.Add(graphics.Count, thalionLogo.Frame);
 			}
+			// the frames of the DOS intro and outro (their data is loaded when they start)
+			int dosCutsceneIndex = 0;
+			if (assetProvider.DosIntro != null || assetProvider.DosOutro != null)
+			{
+				dosCutsceneIndex = graphics.Count;
+				graphics.Add(graphics.Count, new Graphic(IDosCutscene.Width, IDosCutscene.Height, GraphicFormat.RGBA));
+			}
 			if (introData != null)
 			{
 				introGraphicOffsets.Add(IntroGraphic.TitlePicture, graphics.Count);
@@ -458,7 +465,7 @@ namespace Amberstar.Frontend
 				image80x80Offset, itemGraphicOffset, windowGraphicOffset, cursorGraphicOffset,
 				backgroundGraphicIndices, cloudGraphicIndices, labBlockImageIndices,
 				partyMemberPortraitIndices, puzzleGraphicOffset, combatBackgroundOffset, tacticalIconOffset, monsterGraphicOffsets,
-				spellAnimationOffset, damageDigitOffset, outroGraphicOffsets, outroGlyphIndices, introGraphicOffsets, thalionLogoIndex, loadingScreenIndex,
+				spellAnimationOffset, damageDigitOffset, outroGraphicOffsets, outroGlyphIndices, introGraphicOffsets, thalionLogoIndex, dosCutsceneIndex, loadingScreenIndex,
 				characterCreatorPortraitOffset, characterCreatorButtonOffset, characterCreatorTitleIndex);
 			paletteIndexProvider = new(builtinPaletteIndices, image80x80PaletteIndices, tilesetPaletteIndices, generalPaletteIndices, combatPaletteIndices,
 				outroPaletteIndices, introPaletteIndices, loadingScreenPaletteIndices, characterCreatorTitlePaletteIndex);

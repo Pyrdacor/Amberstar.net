@@ -801,11 +801,11 @@ internal class ScreenHandler(Game Game) : IDisposable
             ScreenType.Altar => new AltarScreen(),
             ScreenType.Battle => new BattleScreen(),
             ScreenType.Loot => new LootScreen(),
-            ScreenType.Outro => new OutroScreen(),
+            ScreenType.Outro => Game.AssetProvider.OutroData == null ? new DosCutsceneScreen(ScreenType.Outro) : new OutroScreen(),
             ScreenType.Jukebox => new JukeboxScreen(),
             ScreenType.DismissPartyMembers => new DismissPartyMembersScreen(),
             ScreenType.Settings => new SettingsScreen(),
-            ScreenType.Intro => new IntroScreen(),
+            ScreenType.Intro => Game.AssetProvider.IntroData == null ? new DosCutsceneScreen(ScreenType.Intro) : new IntroScreen(),
             ScreenType.ThalionLogo => new ThalionLogoScreen(),
             ScreenType.VersionSelector => new VersionSelectorScreen(),
             _ => throw new NotImplementedException()

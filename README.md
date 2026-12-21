@@ -2,8 +2,7 @@
 
 Remake of the Amiga classic Amberstar.
 
-The game can be played from the start to the end in all included versions. Only the intro and the outro of the DOS version are
-not shown yet.
+The game can be played from the start to the end in all included versions, with the intro and the outro of each of them.
 
 Bug reports, ideas and feature suggestions are welcome in the issue tracker.
 

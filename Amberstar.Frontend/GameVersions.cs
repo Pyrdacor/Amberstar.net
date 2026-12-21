@@ -43,12 +43,13 @@ public static class GameVersionArchive
 
 	/// <summary>
 	/// The files of the DOS version which the game reads (the other programs and pictures are not needed).
+	/// INTRO.VGA and ENDGAME.VGA have the intro and the outro.
 	/// </summary>
 	static readonly string[] DosDataFiles =
 	[
 		"GAME.EXE", "AMBEDATA.DAT", "BACKGRND.VGA", "CHARDATA.VGA", "CHESTDAT.ALL", "CODEDATA.CHA", "CODEDATA.MAP",
 		"COMBAT.VGA", "DICTIONA.ENG", "DICTIONA.GER", "ICN_DATA.VGA", "ICON_DAT.VGA", "LABBLOCK.VGA", "MAP_DATA.ALL",
-		"PICTURES.VGA", "SOUND.MDI", "WARESDAT.ALL",
+		"PICTURES.VGA", "SOUND.MDI", "WARESDAT.ALL", "INTRO.VGA", "ENDGAME.VGA",
 	];
 
 	static bool IsDataFile(string path)
