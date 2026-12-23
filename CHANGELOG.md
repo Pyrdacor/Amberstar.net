@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- An icon for the executable (Windows) and the window: the A of the Ambermoon.net icon in the amber gold of the Amberstar logo on night blue.
+
+### Changed
+- All window sizes which fit on the monitor can be chosen in the settings, not only the 3 largest ones. On large monitors (e.g. 5K) even the smallest one was too big.
+- Without settings the window covers at most 3/4 of the height of the monitor. The window size of older settings is reset once.
+
 ## 1.4.0
 
 ### Added

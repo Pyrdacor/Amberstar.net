@@ -261,6 +261,30 @@ namespace Amberstar
             writer.CopyTo(file);
         }
 
+        // the sizes of the images in windowIcon.raw (RGBA, one after another)
+        static readonly int[] windowIconSizes = [16, 32, 48, 64];
+
+        void SetWindowIcon()
+        {
+            // GLFW reports an error on macOS (icon of the app bundle) and Wayland (icon of the desktop file)
+            if (window!.Native?.Win32 == null && window.Native?.X11 == null)
+                return;
+
+            using var stream = typeof(GameWindow).Assembly.GetManifestResourceStream("windowIcon.raw")
+                ?? throw new FileNotFoundException("The window icon is missing.");
+            var icons = new Silk.NET.Core.RawImage[windowIconSizes.Length];
+
+            for (int i = 0; i < icons.Length; i++)
+            {
+                int size = windowIconSizes[i];
+                var data = new byte[size * size * 4];
+                stream.ReadExactly(data);
+                icons[i] = new(size, size, data);
+            }
+
+            window.SetWindowIcon(icons);
+        }
+
         void Window_Load()
         {
             if (window!.Native?.Glfw is null)
@@ -269,8 +293,7 @@ namespace Amberstar
                                   "         Other window systems may be not fully supported!");
             }
 
-            //var windowIcon = new Silk.NET.Core.RawImage(16, 16, new Memory<byte>(Resources.WindowIcon));
-            //window.SetWindowIcon(ref windowIcon);
+            SetWindowIcon();
 
             window.MakeCurrent();
 
@@ -321,7 +344,7 @@ namespace Amberstar
                 if (monitorSize != null)
                 {
                     configuration.Resolutions = Game.Resolution.ForMonitor(monitorSize.Value.X, monitorSize.Value.Y);
-                    configuration.Resolution = configuration.Resolutions.Length - 1;
+                    configuration.Resolution = Game.Resolution.GetDefaultIndex(configuration.Resolutions, monitorSize.Value.Y);
                 }
 
                 configuration.Load(SettingsPath);

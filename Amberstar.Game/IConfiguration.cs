@@ -65,7 +65,6 @@ public readonly record struct Resolution(int Width, int Height)
     const int VirtualHeight = 200;
     // the height of the game with the aspect ratio 4:3
     const int ClassicHeight = 240;
-    const int MaxCount = 3;
     const int ReservedMonitorHeight = 100; // title bar and task bar
 
     public static readonly Resolution[] Defaults = [new(960, 600), new(1280, 800), new(1920, 1200)];
@@ -80,17 +79,25 @@ public readonly record struct Resolution(int Width, int Height)
     public static Resolution[] GetDefaults(AspectRatio aspectRatio) => aspectRatio == AspectRatio.Classic ? ClassicDefaults : Defaults;
 
     /// <summary>
-    /// The largest multiples of the game size which fit into a window on the given monitor, ascending.
-    /// There are less of them only on very small monitors. The smallest multiple is always available.
+    /// All multiples of the game size which fit into a window on the given monitor, ascending. The game size itself
+    /// is only used on small monitors. The first multiple doesn't depend on the aspect ratio, so an index means the
+    /// same multiple for both.
     /// </summary>
     public static Resolution[] ForMonitor(int monitorWidth, int monitorHeight, AspectRatio aspectRatio = AspectRatio.Wide)
     {
         int height = GetDisplayHeight(aspectRatio);
         int maxFactor = Math.Max(1, Math.Min((monitorWidth - 1) / VirtualWidth, (monitorHeight - ReservedMonitorHeight) / height));
-        int count = Math.Min(MaxCount, maxFactor);
+        int minFactor = Math.Min(maxFactor, monitorHeight < 1080 ? 1 : 2);
 
-        return Enumerable.Range(maxFactor - count + 1, count).Select(factor => new Resolution(factor * VirtualWidth, factor * height)).ToArray();
+        return Enumerable.Range(minFactor, maxFactor - minFactor + 1).Select(factor => new Resolution(factor * VirtualWidth, factor * height)).ToArray();
     }
+
+    /// <summary>
+    /// The index of the window size which is used without settings: the largest one which covers at most
+    /// 3/4 of the height of the monitor. The largest possible window is too big on large monitors.
+    /// </summary>
+    public static int GetDefaultIndex(Resolution[] resolutions, int monitorHeight) =>
+        Math.Max(0, Array.FindLastIndex(resolutions, resolution => resolution.Height * 4 <= monitorHeight * 3));
 
     public override string ToString() => $"{Width}X{Height}";
 }

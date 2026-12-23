@@ -10,7 +10,12 @@
     <Configurations>Debug;Release;DebugAndroid;ReleaseAndroid</Configurations>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
     <RootNamespace>Amberstar</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="windowIcon.raw" LogicalName="windowIcon.raw" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="glfw" Version="3.4.0" />

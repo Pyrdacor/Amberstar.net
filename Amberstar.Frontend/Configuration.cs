@@ -13,6 +13,10 @@ public sealed class Configuration : IConfiguration
     const int DefaultResolution = 1;
     const int DefaultCampRegeneration = 10; // like in the original
 
+    // The width is stored as the index depends on the monitor. Older versions stored an index of
+    // the 3 largest window sizes as "Resolution", which is ignored.
+    const string WindowWidthKey = "WindowWidth";
+
     public Resolution[] Resolutions { get; set; } = Game.Resolution.Defaults;
     public int Resolution { get; set; } = DefaultResolution;
     public WindowMode WindowMode { get; set; } = WindowMode.Window;
@@ -51,9 +55,14 @@ public sealed class Configuration : IConfiguration
 
             switch (parts[0])
             {
-                case nameof(Resolution):
-                    if (int.TryParse(parts[1], out int resolution) && resolution >= 0 && resolution < Resolutions.Length)
-                        Resolution = resolution;
+                case WindowWidthKey:
+                    if (int.TryParse(parts[1], out int width))
+                    {
+                        int index = Array.FindIndex(Resolutions, resolution => resolution.Width == width);
+
+                        if (index != -1)
+                            Resolution = index;
+                    }
                     break;
                 case nameof(WindowMode):
                     if (Enum.TryParse<WindowMode>(parts[1], out var windowMode) && Enum.IsDefined(windowMode))
@@ -80,7 +89,7 @@ public sealed class Configuration : IConfiguration
 
         File.WriteAllLines(path,
         [
-            $"{nameof(Resolution)}={Resolution}",
+            $"{WindowWidthKey}={Resolutions[Resolution].Width}",
             $"{nameof(WindowMode)}={WindowMode}",
             $"{nameof(AspectRatio)}={AspectRatio}",
             $"{nameof(CampRegeneration)}={CampRegeneration}"

@@ -28,6 +28,30 @@ public sealed class ConfigurationTests
 		}
 	}
 
+	[Theory]
+	[InlineData("WindowWidth=960", 960)]
+	[InlineData("WindowWidth=4160", 3200)] // doesn't fit on the monitor
+	[InlineData("Resolution=0", 3200)] // index of the 3 largest windows (older versions)
+	public void TheWindowSizeIsLoadedByItsWidth(string line, int width)
+	{
+		var path = Path.Combine(Path.GetTempPath(), $"Amberstar.net-Settings-{Guid.NewGuid():N}.txt");
+
+		try
+		{
+			File.WriteAllLines(path, [line]);
+
+			var configuration = new Configuration { Resolutions = Resolution.ForMonitor(3840, 2160) };
+			configuration.Resolution = configuration.Resolutions.Length - 1;
+			configuration.Load(path);
+
+			Assert.Equal(width, configuration.Resolutions[configuration.Resolution].Width);
+		}
+		finally
+		{
+			File.Delete(path);
+		}
+	}
+
 	[Fact]
 	public void OlderSettingsWithoutTheAspectRatioUse16To10()
 	{
