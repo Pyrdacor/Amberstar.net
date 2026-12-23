@@ -14,14 +14,19 @@ The releases for Windows (x64 and x86), Linux (x64) and macOS (Apple Silicon and
 of the Amiga, Atari ST and DOS versions and the Czech translation (made from the English data). They are packed into an archive which is appended to the executable, so the game runs
 without extra files. At the start a version can be chosen (each version has its own savegames).
 
-On macOS the archive is the file `versions.dat` next to the executable (appended data would break the signature). The executable
-isn't notarized, so macOS blocks it after the download. Allow it in the system settings (Privacy & Security) or remove the
-quarantine attribute with `xattr -dr com.apple.quarantine <folder>`.
+On macOS the game is the app bundle `Amberstar.net.app` (created by [Mac/create-app.sh](Mac/create-app.sh)) and the archive is the
+file `versions.dat` in its resources (appended data would break the signature). The app isn't notarized, so macOS blocks it after
+the download. Allow it in the system settings (Privacy & Security) or remove the quarantine attribute with
+`xattr -dr com.apple.quarantine Amberstar.net.app`.
 
 Savegames and settings are stored in the folder `Saves` next to the executable. Without write permissions there they are
 stored in `Amberstar.net/Saves` of the application data of the user (e.g. `%APPDATA%` on Windows, `~/.config` on Linux).
 If there are no savegames or settings next to the executable but in the application data (e.g. from older versions), they are
 copied next to the executable.
+
+The app bundle for macOS always uses `~/Library/Application Support/Amberstar.net/Saves`, as files inside of the bundle would break
+its signature and get lost with an update. To keep the savegames of version 1.4.0 or older, copy the content of the folder `Saves`
+next to the old executable to this folder.
 
 Print or Ctrl+P saves a screenshot of the game area as a PNG file in the folder `Screenshots` next to the executable (or next to
 `Saves` in the application data without write permissions there).

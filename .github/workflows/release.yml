@@ -97,11 +97,14 @@ jobs:
         run: dotnet publish Amberstar.net -c Release -r ${{ matrix.runtime }} -p:Version="$VERSION" -o publish
 
       # On macOS the executable is signed (ad hoc) by the linker and appended data would break the signature,
-      # so versions.dat is put next to the executable there.
+      # so versions.dat is put into the app bundle there (see Mac/create-app.sh).
       - name: Embed the game versions
         run: |
           if [ "$RUNNER_OS" = "macOS" ]; then
-            cp versions.dat publish/
+            mkdir bundle
+            Mac/create-app.sh publish versions.dat "$VERSION" bundle
+            rm -rf publish
+            mv bundle publish
           else
             dotnet run --project Amberstar.VersionPacker -c Release -- embed publish/${{ matrix.executable }} versions.dat
           fi
@@ -116,7 +119,9 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             7z a "../dist/$NAME.zip" .
           else
-            chmod +x ${{ matrix.executable }}
+            if [ "$RUNNER_OS" = "Linux" ]; then
+              chmod +x ${{ matrix.executable }}
+            fi
             tar -czf "../dist/$NAME.tar.gz" .
           fi
 

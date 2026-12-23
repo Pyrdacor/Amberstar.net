@@ -5,6 +5,9 @@ namespace Amberstar.Frontend;
 /// there (e.g. in the program files) the folder in the user data is used. If there are no files next to the
 /// executable but in the user data (e.g. from older versions which only used the user data), they are copied
 /// next to the executable. If this fails the files in the user data are used.
+///
+/// In an app bundle of macOS always the user data is used. Files inside of the bundle would break its signature
+/// and get lost with an update.
 /// </summary>
 public sealed class SaveFolders(string executableFolder, string userFolder)
 {
@@ -19,6 +22,8 @@ public sealed class SaveFolders(string executableFolder, string userFolder)
 		: this(Path.Combine(AppContext.BaseDirectory, FolderName),
 			Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Amberstar.net", FolderName))
 	{
+		if (AppBundle.GetResourceFolder(AppContext.BaseDirectory) != null)
+			executableFolderWritable = false;
 	}
 
 	public string ExecutableFolder => executableFolder;

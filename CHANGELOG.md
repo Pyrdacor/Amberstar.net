@@ -5,9 +5,13 @@
 ### Added
 - An icon for the executable (Windows) and the window: the A of the Ambermoon.net icon in the amber gold of the Amberstar logo on night blue.
 
+### Fixed
+- With Wayland and a scaled desktop (e.g. 5K with 200%) the window was larger than the monitor, as the size of the monitor is given in pixels but the size of the window in scaled units.
+
 ### Changed
 - All window sizes which fit on the monitor can be chosen in the settings, not only the 3 largest ones. On large monitors (e.g. 5K) even the smallest one was too big.
 - Without settings the window covers at most 3/4 of the height of the monitor. The window size of older settings is reset once.
+- The macOS release is an app bundle (Amberstar.net.app) with the icon. Its savegames and settings are in `~/Library/Application Support/Amberstar.net/Saves`. Copy the content of the folder `Saves` next to the old executable there to keep them.
 
 ## 1.4.0
 

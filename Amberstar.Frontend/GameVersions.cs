@@ -61,7 +61,7 @@ public static class GameVersionArchive
 
 	/// <summary>
 	/// Returns the versions appended to the executable or the ones of the file versions.dat
-	/// next to it. The list is empty if there are none.
+	/// next to it (in an app bundle of macOS in its resources). The list is empty if there are none.
 	/// </summary>
 	public static List<GameVersion> FindVersions()
 	{
@@ -71,7 +71,7 @@ public static class GameVersionArchive
 		if (versions.Count != 0)
 			return versions;
 
-		var path = Path.Combine(AppContext.BaseDirectory, FileName);
+		var path = Path.Combine(AppBundle.GetResourceFolder(AppContext.BaseDirectory) ?? AppContext.BaseDirectory, FileName);
 
 		return File.Exists(path) ? Load(File.ReadAllBytes(path)) : [];
 	}

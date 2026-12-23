@@ -339,7 +339,7 @@ namespace Amberstar
             // Scenario scripts must not use or change the settings of the player.
             if (scenarioScript == null)
             {
-                var monitorSize = window!.Monitor?.Bounds.Size;
+                var monitorSize = GetMonitorSize();
 
                 if (monitorSize != null)
                 {
@@ -374,6 +374,28 @@ namespace Amberstar
 
         static string SettingsPath => SaveFolders.SettingsPath;
 
+        bool IsWayland => window!.Native?.Wayland != null;
+
+        /// <summary>
+        /// The size of the monitor in the unit of the window size.
+        ///
+        /// With Wayland the window size is scaled by the desktop (e.g. 200%), but GLFW gives the size of the monitor in
+        /// pixels. The scale of the frame buffer is not known before the window is shown, so the one of the monitor is
+        /// used (rounded up for fractional scales, so the window always fits).
+        /// </summary>
+        unsafe WindowDimension? GetMonitorSize()
+        {
+            var size = window!.Monitor?.Bounds.Size;
+
+            if (size == null || !IsWayland)
+                return size;
+
+            var glfw = Silk.NET.GLFW.GlfwProvider.GLFW.Value;
+            glfw.GetMonitorContentScale(glfw.GetPrimaryMonitor(), out float scaleX, out float scaleY);
+
+            return scaleX < 1.0f || scaleY < 1.0f ? size : new WindowDimension((int)(size.Value.X / scaleX), (int)(size.Value.Y / scaleY));
+        }
+
         /// <summary>
         /// Applies the resolution and the window mode of the settings.
         /// </summary>
@@ -384,6 +406,8 @@ namespace Amberstar
             switch (configuration!.WindowMode)
             {
                 case Game.WindowMode.Native:
+                // Wayland windows can't be moved over the whole monitor, but the native mode is a fullscreen window there
+                case Game.WindowMode.BorderlessWindow when IsWayland:
                     window.WindowState = WindowState.Fullscreen;
                     break;
                 case Game.WindowMode.BorderlessWindow:
@@ -416,7 +440,7 @@ namespace Amberstar
         /// </summary>
         void UpdateResolutions()
         {
-            var monitorSize = window!.Monitor?.Bounds.Size;
+            var monitorSize = GetMonitorSize();
             var aspectRatio = configuration!.AspectRatio;
 
             configuration.Resolutions = monitorSize == null
