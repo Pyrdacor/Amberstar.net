@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Source-Language: English\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.9\n"
 
 #. Class name.
 #. German: NICHTS
@@ -24,7 +24,7 @@ msgstr "NIC"
 #: ClassName/001
 msgctxt "ClassName/001"
 msgid "WARRIOR"
-msgstr "VÁLEČN."
+msgstr "BOJOVN."
 
 #. Class name.
 #. German: PALADIN
@@ -80,7 +80,7 @@ msgstr "Č-MÁG"
 #: ClassName/009
 msgctxt "ClassName/009"
 msgid "SPECIAL"
-msgstr "SPECIÁLNÍ"
+msgstr "UNIKÁTNÍ"
 
 #. Class name.
 #. German: MONSTER
@@ -143,14 +143,14 @@ msgstr "PŮL-ORK"
 #: RaceName/013
 msgctxt "RaceName/013"
 msgid "SPECIAL"
-msgstr "SPECIÁLNÍ"
+msgstr "UNIKÁTNÍ"
 
 #. Race name.
 #. German: MONSTER
 #: RaceName/014
 msgctxt "RaceName/014"
 msgid "MONSTER"
-msgstr "PŘÍŠERA"
+msgstr "NETVOR"
 
 #. Attribute name (the first 3 characters are used as abbreviation).
 #. German: STÄRKE
@@ -2305,7 +2305,7 @@ msgstr "SVATÝ MEČ"
 #: item/0151
 msgctxt "word"
 msgid "HOUSEDOOR KEY"
-msgstr "KLÍČ OD VCHODU"
+msgstr "KLÍČ OD DOMU"
 
 # From the Ambermoon translation (Objects.amb/137.txt). Check it and remove the fuzzy flag.
 #. Item name (keep it about as long as the English names, the longest has 20 characters).
@@ -2894,7 +2894,7 @@ msgstr "MITRILOVÁ ZBROJ"
 #: item/0241
 msgctxt "word"
 msgid "SHIELD OF PARRY"
-msgstr "ŠTÍT PARÍROVÁNÍ"
+msgstr "CEREMONIÁLNÍ ŠTÍT"
 
 #. Item name (keep it about as long as the English names, the longest has 20 characters).
 #. German: MOIRASTIEFEL
@@ -2965,7 +2965,7 @@ msgstr "MELGRIMŮV DENÍK"
 #: item/0251
 msgctxt "word"
 msgid "NECKLACE OF DEFENCE"
-msgstr "ŘETÍZEK PROTI MAGII"
+msgstr "NÁHRDELNÍK PROTI MAGII"
 
 #. Item name (keep it about as long as the English names, the longest has 20 characters).
 #. German: TORSCHLÜSSEL
@@ -3172,7 +3172,7 @@ msgstr "ORLÍ KLÍČ"
 #: item/0281
 msgctxt "word"
 msgid "DART OF MANY USES"
-msgstr "ŠIPKA NÁVRATU"
+msgstr "ŠIPKA ZVRATU"
 
 #. Item name (keep it about as long as the English names, the longest has 20 characters).
 #. German: JUWELENBECHER
@@ -3302,7 +3302,7 @@ msgid ""
 "\n"
 "OH, I HAVE LOST HER! WE CANNOT BE TOGETHER IF I AM HERE. I SEE THAT YOU HAVE A DANGEROUS PATH AHEAD. SO TAKE THIS KEY. IT FITS THE DOOR TO THIS TOMB. YOU WILL FIND MY ARMOUR AND SWORD THERE. TAKE BOTH AND USE THEM FOR EVERYTHING GOOD! BUT ONLY PALADINES CAN USE THE SWORD AND THE ARMOUR. SO SEEK THE GUILD OF PALADINES IN CRYSTAL, THE TOWN NEAR TO THE LARGE BAY (GROßE BUCHT)."
 msgstr ""
-"ANO. GWENDOLYNA! NEJKRÁSNĚJŠÍ BYTOST V CELÉM LYRAMIONU.\n"
+"ANO. GWENDOLYN! NEJKRÁSNĚJŠÍ BYTOST V CELÉM LYRAMIONU.\n"
 "\n"
 "ACH, ZTRATIL JSEM JI! TADY SPOLU NEMŮŽEME BÝT. VIDÍM, ŽE VÁS ČEKÁ NEBEZPEČNÁ CESTA. PROTO SI VEZMĚTE TENTO KLÍČ. OTEVÍRÁ DVEŘE TÉTO HROBKY. UVNITŘ NAJDETE MOJI ZBROJ A MEČ. VEZMĚTE SI JE A POUŽIJTE JE K DOBRÝM ÚČELŮM! PAMATUJTE VŠAK, ŽE MEČ I ZBROJ MŮŽE POUŽÍVAT POUZE PALADIN. VYHLEDEJTE PROTO GILDU PALADINŮ V KRYSTALU, MĚSTĚ NEDALEKO VELKÉ ZÁTOKY."
 
@@ -3590,7 +3590,7 @@ msgstr "ZE SRDCE VÁM DĚKUJI, ŽE JSTE MI PŘIVEDLI FELIXE ZPĚT. JAKO ODMĚNU 
 #: conversation/0005/005
 msgctxt "conversation/0005/005"
 msgid "THANKS AGAIN FOR HELPING ME! INCIDENTALLY I HAVE JUST FINISHED A FEW NEW FELT HATS. WOULD YOU LIKE TO BUY ONE OR TWO OF THEM? I CAN LET YOU HAVE A HAT FOR JUST 10 PIECES OF GOLD."
-msgstr "JEŠTĚ JEDNOU VÁM DĚKUJI ZA POMOC! ZROVNA JSEM DOKONČILA NĚKOLIK NOVÝCH PLSTĚNÝCH KLOBOUKŮ. NEMĚLI BYSTE ZÁJEM O JEDEN ČI DVA? JEDEN KLOBOUK VÁM PŘENECHÁM JEN ZA 10 ZLATÝCH MINCÍ."
+msgstr "JEŠTĚ JEDNOU VÁM DĚKUJI ZA POMOC! ZROVNA JSEM DOKONČILA NĚKOLIK NOVÝCH PLSTĚNÝCH ČEPIC. NEMĚLI BYSTE ZÁJEM O JEDEN ČI DVA? JEDEN KLOBOUK VÁM PŘENECHÁM JEN ZA 10 ZLATÝCH MINCÍ."
 
 #. Conversation text of SUNNY.
 #. German: HIER HABT IHR EINEN.
@@ -3644,7 +3644,7 @@ msgstr ""
 "ZDRAVÍM TĚ, PŘÍTELI. JSEM RÁD, ŽE JSI ZA MNOU PŘIŠEL.\n"
 "\n"
 "WOOF!\n"
-"NEMÁŠ U SEBE NĚCO K SNĚDKU? MÁM JEN STAROU KOST A NA TÉ UŽ NEZBYLO ANI KOUSEK MASA!\n"
+"NEMÁŠ U SEBE NĚCO K SNĚDKU? MÁM JEN STAROU KOST A NA NÍ UŽ NEZBYLO ANI KOUSEK MASA!\n"
 "\n"
 "WOOF, WOOF WOOF!"
 
@@ -3730,7 +3730,7 @@ msgid ""
 "\n"
 "I ALSO GIVE YOU THIS KEY. IT FITS IN THE LABORATORY DOOR. THERE YOU WILL FIND A CHEST CONTAINING A FEW ITEMS YOU CAN PROBABLY USE. YOU CAN ALSO HAVE THE MAP WHICH IS HANGING ON THE WALL IN THE DINING ROOM. I THINK IT WILL HELP YOU ON YOUR TRAVELS."
 msgstr ""
-"NECH SE MI UKÁZAT. HM, ANO. ZDÁ SE, ŽE SE NA TUTO VÝPRAVU HODÍŠ. ČEKÁ TĚ DLOUHÁ A NÁROČNÁ CESTA! ALE NECHCI NA TEBE SPĚCHAT. V TÉTO KNIZE JSEM SEPSAL DĚJINY SVĚTA A VŠE, CO BUDEŠ MUSET VYKONAT. POHODLNĚ SE USAĎ A V KLIDU SI JI PROSTUDUJ.\n"
+"DOVOL MI, ABYCH SI TĚ PROHLÉDL. HM, ANO. ZDÁ SE, ŽE SE NA TUTO VÝPRAVU HODÍŠ. ČEKÁ TĚ DLOUHÁ A NÁROČNÁ CESTA! ALE NECHCI NA TEBE SPĚCHAT. V TÉTO KNIZE JSEM SEPSAL DĚJINY SVĚTA A VŠE, CO BUDEŠ MUSET VYKONAT. POHODLNĚ SE USAĎ A V KLIDU SI JI PROSTUDUJ.\n"
 "\n"
 "TAKÉ TI DÁVÁM TENTO KLÍČ. OTEVÍRÁ DVEŘE DO LABORATOŘE. UVNITŘ NAJDEŠ TRUHLU S NĚKOLIKA PŘEDMĚTY, KTERÉ SE TI MOHOU HODIT. V JÍDELNĚ NAVÍC VISÍ NA ZDI MAPA. KLIDNĚ SI JI VEZMI. JSEM PŘESVĚDČEN, ŽE TI NA CESTÁCH PŘIJDE VHOD."
 
@@ -6187,7 +6187,7 @@ msgstr ""
 "JIŽ NĚKOLIK MĚSÍCŮ PRONÁSLEDUJE NAŠE ORLY OBÁVANÝ DRAK. PODLE VŠEHO SE USADIL VE STARÉM SKALNÍM ÚTESU SEVEROZÁPADNĚ ODTUD. NERADI ZABÍJÍME ŽIVÁ TVORY, ALE NEMŮŽEME DOPUSTIT, ABY NAŠE ORLY DÁL LOVIL. DRAČICE PRÝ SNESLA VEJCE A MLÁDĚ SE Z NĚJ JEŠTĚ NEVYLÍHLO. RÁDI BYCHOM VEJCE ZÍSKALI A SVĚŘILI JE NAŠIM ORLŮM. JEDNA Z ORLIC PŘIŠLA KVŮLI DRAKOVI O SVÉ MLÁDĚ, A PROTO JE OCHOTNÁ PŘIJMOUT DRAČÍ MLÁDĚ ZA SVÉ A VYCHOVAT HO PO BOKU ORLŮ. VĚŘÍME, ŽE BY TAK MOHLO VYRŮST V MÍRU A PŘÁTELSTVÍ S OSTATNÍMI ORLY.\n"
 "\n"
 "JE MI LÍTO, ALE STARÝ DRAK MUSÍ ZEMŘÍT. JE UŽ PŘÍLIŠ STARÝ NA TO, ABY SE DAL ZKROTIT A NAUČIT ŽÍT V MÍRU.\n"
-"MOŽNÁ BYSTE NÁM MOHLI POMOCI VEJCE ZÍSKAT. POKUD SE ROZHODNETE NÁM POMOCI, MŮŽETE SI PŮJČIT MŮJ VOR A DOPLAVIT SE K ÚTESU. NAJDETE HO PŘIVÁZANÝ KE BŘEHU ŘEKY SEVEROZÁPADNĚ ODTUD. PŘED STOVKAMI LET BYL TENTO SKALNÍ ÚTES SÍDLEM JEDNOHO ZE STRÁŽCŮ. PŘED NĚKOLIKA LETY VŠAK OPUSTIL TENTO SVĚT A OD TÉ DOBY TAM NIKDO NEZAVÍTAL.\n"
+"MOŽNÁ BYSTE NÁM MOHLI POMOCI VEJCE ZÍSKAT. POKUD SE ROZHODNETE NÁM POMOCI, MŮŽETE SI PŮJČIT MŮJ RAFT A DOPLAVIT SE K ÚTESU. NAJDETE HO PŘIVÁZANÝ KE BŘEHU ŘEKY SEVEROZÁPADNĚ ODTUD. PŘED STOVKAMI LET BYL TENTO SKALNÍ ÚTES SÍDLEM JEDNOHO ZE STRÁŽCŮ. PŘED NĚKOLIKA LETY VŠAK OPUSTIL TENTO SVĚT A OD TÉ DOBY TAM NIKDO NEZAVÍTAL.\n"
 "\n"
 "MOŽNÁ BY VÁS MOHLA ZAJÍMAT TAKÉ VÝPRAVA K VĚŽI ŠEDÉHO ČARODĚJE. STOJÍ NA OSTROVĚ JIHOZÁPADNĚ ODTUD."
 
@@ -6467,7 +6467,7 @@ msgstr "DROBANIR"
 #: keyword/0066/1 keyword/0066/2
 msgctxt "word"
 msgid "WARRIOR"
-msgstr "VÁLEČNÍK"
+msgstr "BOJOVNÍK"
 
 #. Conversation text of DROBANIR.
 #. German: ICH GRÜßE EUCH, MEIN NAME IST DROBANIR, DER KRIEGER.
@@ -6476,14 +6476,14 @@ msgstr "VÁLEČNÍK"
 #: conversation/0066/000
 msgctxt "conversation/0066/000"
 msgid "WELCOME. MY NAME IS DROBANIR, THE WARRIOR."
-msgstr "VÍTEJTE! JMENUJI SE DROBANIR A JSEM VÁLEČNÍK."
+msgstr "VÍTEJTE! JMENUJI SE DROBANIR A JSEM BOJOVNÍK."
 
 #. Conversation text of DROBANIR.
 #. German: JA, ICH BIN KRIEGER DER 6. STUFE. BIS VOR EIN PAAR TAGEN WAR ICH ALS WACHE EINES JUWELENTRANSPORTS BESCHÄFTIGT.
 #: conversation/0066/001
 msgctxt "conversation/0066/001"
 msgid "YES, I AM A WARRIOR OF THE SIXTH LEVEL. UNTIL A FEW DAYS AGO I WAS GUARDING A SHIPMENT OF JEWELLERY."
-msgstr "ANO, JSEM VÁLEČNÍK ŠESTÉ ÚROVNĚ. JEŠTĚ PŘED PÁR DNY JSEM HLÍDAL ZÁSILKU CENNÝCH KLENOTŮ."
+msgstr "ANO, JSEM BOJOVNÍK ŠESTÉ ÚROVNĚ. JEŠTĚ PŘED PÁR DNY JSEM HLÍDAL ZÁSILKU CENNÝCH KLENOTŮ."
 
 #. Conversation text of DROBANIR.
 #. German: ICH SOLL EUCH BEGLEITEN?
@@ -7794,7 +7794,7 @@ msgstr "MEZI VĚTVEMI OBJEVÍŠ KLÍČ!"
 #: maptext/037/000
 msgctxt "maptext/037/000"
 msgid "IN FRONT OF YOU ARE THE CITY GATES, SET IN THE MIGHTY GREY WALLS OF TWINLAKE. TO THE EAST AND WEST THE LIGHTS OF TWINLAKE CAST REFLECTIONS IN THE WATER."
-msgstr "PŘED VÁMI SE TYČÍ MĚSTSKÉ BRÁNY, ZASAZENÉ DO MOHUTNÝCH ŠEDÝCH HRADBY MĚSTA TWINLAKE. NA VÝCHODĚ I ZÁPADĚ SE NA HLADINĚ VODY TŘPYTÍ ODRAZY MĚSTSKÝCH SVĚTEL."
+msgstr "PŘED VÁMI SE TYČÍ MĚSTSKÉ BRÁNY, ZASAZENÉ DO MOHUTNÝCH ŠEDÝCH HRADEB MĚSTA TWINLAKE. NA VÝCHODĚ I ZÁPADĚ SE NA HLADINĚ VODY TŘPYTÍ ODRAZY MĚSTSKÝCH SVĚTEL."
 
 #. Text of a map.
 #. German: AUF DEM WEGWEISER KÖNNT IHR LESEN:
@@ -8232,7 +8232,7 @@ msgid ""
 msgstr ""
 "NA VELKÉ ŽELEZNÉ DESCE JE ZLATÝM PÍSMEM NAPSÁNO:\n"
 "\n"
-"\"CECH VÁLEČNÍKŮ\"."
+"\"CECH BOJOVNÍKŮ\"."
 
 #. Text of a map.
 #. German: AUF DEM GRÜNEN SCHILD STEHT: FLÖßER.
@@ -8430,7 +8430,7 @@ msgstr "KDYŽ SEŠLÁPNETE POSLEDNÍ PŘÍČKU ŽEBŘÍKU, OVALÍ VÁS ODPORNÝ 
 #: maptext/068/001
 msgctxt "maptext/068/001"
 msgid "A SMELL OF DEATH AND DECOMPOSITION IS IN THE AIR. YOU FIND A DEAD BODY IN THE WATER IN FRONT OF YOU. THE FLESH FROM SOME PARTS OF THE BODY HAS BEEN TORN OFF RIGHT DOWN TO THE BONE."
-msgstr "OVZDUŠÍ JE PROSYCENO PACHEM SMRTI A ROZKLADU. VE VODĚ PŘED VÁMI PLAVE MRTVÉ TĚLO. Z NĚKTERÝCH ČÁSTÍ JEHO TĚLA JE MASO OTRHÁNO AŽ NA KOST."
+msgstr "OVZDUŠÍ JE PROSYCENO PACHEM SMRTI A ROZKLADU. VE VODĚ PŘED VÁMI PLAVE MRTVÉ TĚLO. Z NĚKTERÝCH JEHO ČÁSTÍ JE MASO OTRHÁNO AŽ NA KOST."
 
 #. Text of a map.
 #. German: ETWAS GLITZERT IM ABFLUß VOR DIR.
@@ -8738,7 +8738,7 @@ msgid ""
 "\n"
 "\"I HAVE HEARD THAT A BAND OF ORKS ARE TERRORISING THE AREA TO THE NORTH OF TWINLAKE. IT'S SAID THEY ATTACKED A COACH LAST WEEK."
 msgstr ""
-"STARÝ VÁLEČNÍK S DLOUHOU JIZVOU PŘES OBLIČEJ ŘÍKÁ:\n"
+"STARÝ BOJOVNÍK S DLOUHOU JIZVOU PŘES OBLIČEJ ŘÍKÁ:\n"
 "\n"
 "\"ZASLECHL JSEM, ŽE SEVERNĚ OD TWINLAKE ŘÁDÍ TLUPA ORKŮ A TERORIZUJE CELÉ OKOLÍ. PRÝ MINULÝ TÝDEN PŘEPADLI POVOZ.\""
 
@@ -9054,7 +9054,7 @@ msgid ""
 msgstr ""
 "DVEŘE JSOU ZAJIŠTĚNY SILNÝMI PRKNY. V JEJICH BLÍZKOSTI LEŽÍ ZAŠPINĚNÝ KUS PERGAMENU S TÉMĚŘ NEČITELNÝM NÁPISEM:\n"
 "\n"
-"CHODBA ZA TĚMITO DVEŘMI JE VE ŠPATNÉM STAVU! MINULÝ MĚSÍC ZMIZEL MOCNÝ VÁLEČNÍK OLGUR. Z TOHO DŮVODU JSEM CHODBU ZAPEČETIL. NIKDO NESMÍ VSTOUPIT DOVNITŘ.\n"
+"CHODBA ZA TĚMITO DVEŘMI JE VE ŠPATNÉM STAVU! MINULÝ MĚSÍC ZMIZEL MOCNÝ BOJOVNÍK OLGUR. Z TOHO DŮVODU JSEM CHODBU ZAPEČETIL. NIKDO NESMÍ VSTOUPIT DOVNITŘ.\n"
 "PODEPSÁN: NÁČELNÍK ORKŮ MOLOK.\"\n"
 "\n"
 "PŘI BLIŽŠÍM POHLEDU JE VŠAK ZŘEJMÉ, ŽE DVEŘE LZE POMĚRNĚ SNADNO VYLOMIT POMOCÍ PÁČIDLA."
@@ -10293,7 +10293,7 @@ msgid ""
 msgstr ""
 "NA ZNAKU JE NAPSÁNO:\n"
 "\n"
-"\"CHRÁM BALY – VSTUPTE, HLEDÁTE-LI KLID A POKOJ.\""
+"\"CHRÁM BALY - VSTUPTE, HLEDÁTE-LI KLID A POKOJ.\""
 
 #. Text of a map.
 #. German: AUF DIESEM GROßEN SCHILD STEHT:
@@ -11024,7 +11024,7 @@ msgid ""
 msgstr ""
 "NA MALÉ ZLATÉ PLAKETĚ JE VYRYTO:\n"
 "\n"
-"\"SIR MARILLION – VELITEL VĚČNÉ STRÁŽE\""
+"\"SIR MARILLION - VELITEL VĚČNÉ STRÁŽE\""
 
 #. Text of a map.
 #. German: AUF DIESEM SCHILD STEHT:
@@ -11143,7 +11143,7 @@ msgid ""
 "\n"
 "A PIECE OF PARCHMENT."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "KUS PERGAMENU."
 
@@ -11165,7 +11165,7 @@ msgid ""
 "\n"
 "A PILE OF GOLD AND SOME OTHER THINGS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "HROMADU ZLATA A NĚKOLIK DALŠÍCH VĚCÍ."
 
@@ -11508,7 +11508,7 @@ msgid ""
 "\n"
 "SOME OBJECTS, A QUANTITY OF GOLD AND A PIECE OF THE AMBERSTAR."
 msgstr ""
-"V TÉTO TRUHLĚ NAJDETE:\n"
+"V TÉTO TRUHLE NAJDETE:\n"
 "\n"
 "NĚJAKÉ PŘEDMĚTY, HROMADU ZLATA A KUS JANTAROVÉ HVĚZDY."
 
@@ -11613,7 +11613,7 @@ msgid ""
 msgstr ""
 "NA CEDULI PŘED VÁMI STOJÍ:\n"
 "\n"
-"\"SULP – OBCHOD S POTRAVINAMI\"\n"
+"\"SULP - OBCHOD S POTRAVINAMI\"\n"
 "OTEVŘENO OD 9 DO 18 HODIN"
 
 #. Text of a map.
@@ -12082,7 +12082,7 @@ msgid ""
 "\n"
 "A LARGE QUANTITY OF GOLD AND A FEW OBJECTS."
 msgstr ""
-"V TÉTO TRUHLĚ NAJDETE:\n"
+"V TÉTO TRUHLE NAJDETE:\n"
 "\n"
 "VELKÉ MNOŽSTVÍ ZLATA A NĚKOLIK PŘEDMĚTŮ."
 
@@ -12299,7 +12299,7 @@ msgid ""
 "\n"
 "A LARGE QUANTITY OF GOLD AND SEVERAL OBJECTS."
 msgstr ""
-"V TÉTO TRUHLĚ NAJDETE:\n"
+"V TÉTO TRUHLE NAJDETE:\n"
 "\n"
 "HROMADU ZLATA A NĚKOLIK PŘEDMĚTŮ."
 
@@ -12314,7 +12314,7 @@ msgid ""
 "\n"
 "A PIECE OF THE AMBERSTAR AND A DOCUMENT."
 msgstr ""
-"V TÉTO TRUHLĚ NAJDETE:\n"
+"V TÉTO TRUHLE NAJDETE:\n"
 "\n"
 "KUS JANTAROVÉ HVĚZDY A DOKUMENT."
 
@@ -12397,7 +12397,7 @@ msgid ""
 msgstr ""
 "SOCHA ZŘEJMĚ ZOBRAZUJE BOHA MOUDROSTI. NA JEJÍM PODSTAVCI JE VYRYTO:\n"
 "\n"
-"\"MORK – STRÁŽCE MOUDROSTI.\""
+"\"MORK - STRÁŽCE MOUDROSTI.\""
 
 #. Text of a map.
 #. German: ALS IHR DIESES ZIMMER BETRETET, FALLEN EUCH SOFORT DIE GROßEN REGALE AUF. DIE AN DEN WÄNDEN HÄNGEN. AUF JEDEM DER REGALE KÖNNT IHR UNZÄHLIGE FLASCHEN UND GLASKOLBEN SEHEN. DIE FARBEN IHRER INHALTE REICHEN VON SCHWARZ BIS ROSA.
@@ -12417,7 +12417,7 @@ msgid ""
 "\n"
 "SEVERAL POTIONS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LEKTVARŮ."
 
@@ -12498,7 +12498,7 @@ msgid ""
 msgstr ""
 "NA CEDULI SI PŘEČTETE:\n"
 "\n"
-"\"KUPECKÝ DŮM – POOC A DROL\""
+"\"KUPECKÝ DŮM - POOC A DROL\""
 
 #. Text of a map.
 #. German: DIESE STATUE WAR FRÜHER EINMAL EINE GALIONSFIGUR. SIE IST NUN AUF EINEM STEINSOCKEL BEFESTIGT UND STELLT EINE NIXE DAR.
@@ -12541,7 +12541,7 @@ msgid ""
 msgstr ""
 "NA CEDULI STOJÍ:\n"
 "\n"
-"\"HOSTINEC – POKOJE K PRONÁJMU\""
+"\"HOSTINEC - POKOJE K PRONÁJMU\""
 
 #. Text of a map.
 #. German: AUF DEM SCHILD KÖNNT IHR LESEN:
@@ -13008,7 +13008,7 @@ msgid ""
 "\n"
 "SOME PACKETS OF HERBS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK SÁČKŮ BYLIN."
 
@@ -13022,7 +13022,7 @@ msgid ""
 "\n"
 "HEALING HERBS."
 msgstr ""
-"V TÉTO TRUHLĚ OBJEVÍTE:\n"
+"V TÉTO TRUHLE OBJEVÍTE:\n"
 "\n"
 "LÉČIVÉ BYLINY."
 
@@ -13031,7 +13031,7 @@ msgstr ""
 #: maptext/115/015
 msgctxt "maptext/115/015"
 msgid "APART FROM DRIED HERBS YOU FIND NOTHING PARTICULAR IN THIS CHEST."
-msgstr "KROMĚ SUŠENÝCH BYLIN V TÉTO TRUHLĚ NIC ZAJÍMAVÉHO NENÍ."
+msgstr "KROMĚ SUŠENÝCH BYLIN V TÉTO TRUHLE NIC ZAJÍMAVÉHO NENÍ."
 
 #. Text of a map.
 #. German: ALS IHR DIESEN RAUM BETRETET, FÄHRT EUCH EIN SCHRECK DURCH DIE GLIEDER: ÜBERALL IM RAUM LIEGEN SKELETTE, DENEN DER SCHÄDEL FEHLT.
@@ -13074,7 +13074,7 @@ msgstr "JEDNÁ SE O RYTÍŘSKÝ SÁL. ZDÁ SE, ŽE SE PO CELÁ STALETÍ NEPOUŽ�
 #: maptext/115/018
 msgctxt "maptext/115/018"
 msgid "THE ONLY THING YOU FIND IN THE CHEST IS A SMALL KEY."
-msgstr "V TRUHLĚ NAJDETE JEN MALÝ KLÍČ."
+msgstr "V TRUHLE NAJDETE JEN MALÝ KLÍČ."
 
 #. Text of a map.
 #. German: AUF DEM TISCH ENTDECKST DU EIN ALTES STAUBIGES BUCH.
@@ -13088,7 +13088,7 @@ msgstr "NA STOLE OBJEVÍTE STAROU ZAPRÁŠENOU KNIHU."
 #: maptext/115/020
 msgctxt "maptext/115/020"
 msgid "IN THE CHEST YOU FIND A LARGE QUANTITY OF GOLD AND A KEY."
-msgstr "V TRUHLĚ NAJDETE HROMADU ZLATA A KLÍČ."
+msgstr "V TRUHLE NAJDETE HROMADU ZLATA A KLÍČ."
 
 #. Text of a map.
 #. German: DIES IST OFFENBAR DAS SCHLAFZIMMER DES BURGHERRN. ES SIEHT SO AUS, ALS WÄRE ES VIELE JAHRE NICHT MEHR BENUTZT WORDEN. EINE DICKE STAUBSCHICHT LIEGT AUF DEM BETT, UND SPINNWEBEN DRAPIEREN DAS GESTELL.
@@ -13162,7 +13162,7 @@ msgid ""
 "\n"
 "MANY VALUABLE JEWELS AND A PIECE OF THE AMBERSTAR."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "MNOHO VZÁCNÝCH KLENOTŮ A KUS JANTAROVÉ HVĚZDY."
 
@@ -13171,7 +13171,7 @@ msgstr ""
 #: maptext/116/003
 msgctxt "maptext/116/003"
 msgid "IN THIS CHEST ARE MANY SCROLLS."
-msgstr "V TÉTO TRUHLĚ SE NACHÁZÍ MNOHO SVITKŮ."
+msgstr "V TÉTO TRUHLE SE NACHÁZÍ MNOHO SVITKŮ."
 
 #. Text of a map.
 #. German: VERWUNDERT SCHAUT IHR AUF DAS GEBILDE VOR EUCH.
@@ -13193,14 +13193,14 @@ msgstr "KDYŽ VSTOUPÍTE DO SVĚTEL, USLYŠÍTE SMÍCH."
 #: maptext/116/006
 msgctxt "maptext/116/006"
 msgid "IN THIS CHEST YOU FIND A FEW POTIONS."
-msgstr "V TRUHLĚ NAJDETE NĚKOLIK LEKTVARŮ."
+msgstr "V TRUHLE NAJDETE NĚKOLIK LEKTVARŮ."
 
 #. Text of a map.
 #. German: IN DIESER TRUHE FINDEST DU EINIGE GEGENSTÄNDE.
 #: maptext/116/007
 msgctxt "maptext/116/007"
 msgid "IN THIS CHEST YOU FIND A FEW THINGS."
-msgstr "V TÉTO TRUHLĚ NAJDETE NĚKOLIK PŘEDMĚTŮ."
+msgstr "V TÉTO TRUHLE NAJDETE NĚKOLIK PŘEDMĚTŮ."
 
 #. Text of a map.
 #. German: ALS IHR DIESEN TEIL DER WAND GENAUER UNTERSUCHT, BEMERKT IHR, DAß ER NUR EINE ILLUSION IST.
@@ -13225,7 +13225,7 @@ msgid ""
 msgstr ""
 "NA CEDULI JE NAPSÁNO:\n"
 "\n"
-"\"CECH HRANIČÁŘŮ – RECEPCE\"\n"
+"\"CECH HRANIČÁŘŮ - RECEPCE\"\n"
 "OTEVŘENO OD 10 DO 15 HODIN"
 
 #. Text of a map.
@@ -13258,7 +13258,7 @@ msgid ""
 "\n"
 "A FEW OLD TAR TORCHES."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LOUČÍ."
 
@@ -13279,7 +13279,7 @@ msgid ""
 "\n"
 "SOME GOLD COINS AND OTHER SMALL METAL OBJECTS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK ZLATÝCH MINCÍ A JINÉ MALÉ KOVOVÉ PŘEDMĚTY."
 
@@ -13307,7 +13307,7 @@ msgid ""
 "\n"
 "A FEW TORCHES AND A RUSTY KEY."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LOUČÍ A REZAVÝ KLÍČ."
 
@@ -13316,7 +13316,7 @@ msgstr ""
 #: maptext/118/004
 msgctxt "maptext/118/004"
 msgid "IN THE CHEST YOU FIND A FEW OLD ROBES."
-msgstr "V TRUHLĚ NAJDETE NĚJAKÁ STARÁ ROUCHA."
+msgstr "V TRUHLE NAJDETE NĚJAKÁ STARÁ ROUCHA."
 
 #. Text of a map.
 #. German: ALS IHR DIE TÜR DURCHSCHREITET, SEHT IHR IN EINER NISCHE VOR EUCH EIN SELTSAMES NEST AUS ALTEM GERÜMPEL. VOR DEM NEST SEHT IHR MEHRERE GROßE VÖGEL MIT LANGEN SPITZEN SCHNÄBELN.
@@ -13356,7 +13356,7 @@ msgid ""
 "\n"
 "A FEW DRIED HERBS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK SUŠENÝCH BYLIN."
 
@@ -13377,7 +13377,7 @@ msgid ""
 "\n"
 "A FEW MAGNIFICENT JEWELS AND A PIECE OF THE AMBERSTAR."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK NÁDHERNÝCH KLENOTŮ A KUS JANTAROVÉ HVĚZDY."
 
@@ -13702,7 +13702,7 @@ msgid ""
 "\n"
 "A KEY."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "KLÍČ."
 
@@ -13730,7 +13730,7 @@ msgid ""
 "\n"
 "A FEW MUSHROOMS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK HUB."
 
@@ -13802,7 +13802,7 @@ msgid ""
 "\n"
 "A FEW SPARKLING JEWELS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK TŘPYTIVÝCH KLENOTŮ."
 
@@ -13880,7 +13880,7 @@ msgid ""
 "\n"
 "GOLD, A FEW ITEMS AND AN OLD BROOM."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "ZLATO, NĚKOLIK PŘEDMĚTŮ A STARÉ KOŠTĚ."
 
@@ -13897,7 +13897,7 @@ msgid ""
 msgstr ""
 "NA PODSTAVCI SOCHY JE NAPSÁNO:\n"
 "\n"
-"\" ~ TILLIEN – PRVNÍ STRÁŽCE ORLÍHO HNÍZDA ~ \""
+"\" ~ TILLIEN - PRVNÍ STRÁŽCE ORLÍHO HNÍZDA ~ \""
 
 #. Text of a map.
 #. German: AUF DEM SOCKEL DER STATUE STEHT:
@@ -13912,7 +13912,7 @@ msgid ""
 msgstr ""
 "NA PODSTAVCI SOCHY JE NAPSÁNO:\n"
 "\n"
-"\" ~ GELINDA – DRUHÁ STRÁŽKYNĚ ORLÍHO HNÍZDA ~ \""
+"\" ~ GELINDA - DRUHÁ STRÁŽKYNĚ ORLÍHO HNÍZDA ~ \""
 
 #. Text of a map.
 #. German: AUF DEM SOCKEL DER STATUE STEHT:
@@ -13927,7 +13927,7 @@ msgid ""
 msgstr ""
 "NA PODSTAVCI SOCHY JE NAPSÁNO:\n"
 "\n"
-"\" ~ SOLOMON – TŘETÍ STRÁŽCE ORLÍHO HNÍZDA ~ \""
+"\" ~ SOLOMON - TŘETÍ STRÁŽCE ORLÍHO HNÍZDA ~ \""
 
 #. Text of a map.
 #. German: AUF DEM SOCKEL DER STATUE STEHT:
@@ -13942,7 +13942,7 @@ msgid ""
 msgstr ""
 "NA PODSTAVCI SOCHY JE NAPSÁNO:\n"
 "\n"
-"\" ~ ELATHON – ČTVRTÝ STRÁŽCE ORLÍHO HNÍZDA ~ \""
+"\" ~ ELATHON - ČTVRTÝ STRÁŽCE ORLÍHO HNÍZDA ~ \""
 
 #. Text of a map.
 #. German: AUF DEM SOCKEL DER STATUE STEHT:
@@ -13957,7 +13957,7 @@ msgid ""
 msgstr ""
 "NA PODSTAVCI SOCHY JE NAPSÁNO:\n"
 "\n"
-"\" ~ PELANIS – PÁTÝ STRÁŽCE ORLÍHO HNÍZDA ~ \""
+"\" ~ PELANIS - PÁTÝ STRÁŽCE ORLÍHO HNÍZDA ~ \""
 
 #. Text of a map.
 #. German: AUF DEM SCHILD STEHT:
@@ -13975,7 +13975,7 @@ msgid ""
 msgstr ""
 "NA CEDULI JE NAPSÁNO:\n"
 "\n"
-"\"LENDIS – OBCHOD S BYLINAMI.\"\n"
+"\"LENDIS - OBCHOD S BYLINAMI.\"\n"
 "OTEVŘENO OD 8 DO 19 HODIN."
 
 #. Text of a map.
@@ -13994,7 +13994,7 @@ msgid ""
 msgstr ""
 "NA CEDULI SI PŘEČTETE:\n"
 "\n"
-"\"TOLEIS – OBCHOD S LEKTVARY.\"\n"
+"\"TOLEIS - OBCHOD S LEKTVARY.\"\n"
 "OTEVŘENO OD 9 DO 22 HODIN."
 
 #. Text of a map.
@@ -14241,7 +14241,7 @@ msgid ""
 "\n"
 "A LARGE QUANTITY OF GOLD AND A FEW OBJECTS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "HROMADU ZLATA A NĚKOLIK PŘEDMĚTŮ."
 
@@ -14473,7 +14473,7 @@ msgid ""
 "\n"
 "A BEAUTIFUL HARP."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "KRÁSNOU HARFU."
 
@@ -14562,7 +14562,7 @@ msgid ""
 msgstr ""
 "KDYŽ SE PŘIBLÍŽÍTE KE DVEŘÍM, OZVE SE TAJEMNÝ HLAS:\n"
 "\n"
-"\"ZA TĚMITO DVEŘMI ZAČÍNÁ DRUHÁ ZKOUŠKA – ZKOUŠKA VĚČNÝCH SCHODŮ.\""
+"\"ZA TĚMITO DVEŘMI ZAČÍNÁ DRUHÁ ZKOUŠKA - ZKOUŠKA VĚČNÝCH SCHODŮ.\""
 
 #. Text of a map.
 #. German: EINE STIMME SAGT:
@@ -14592,7 +14592,7 @@ msgid ""
 msgstr ""
 "KDYŽ SE PŘIBLÍŽÍTE KE DVEŘÍM, OZVE SE TAJEMNÝ HLAS:\n"
 "\n"
-"\"ZA TĚMITO DVEŘMI VÁS ČEKÁ TŘETÍ ZKOUŠKA – SÍŇ MRTVÝCH.\""
+"\"ZA TĚMITO DVEŘMI VÁS ČEKÁ TŘETÍ ZKOUŠKA - SÍŇ MRTVÝCH.\""
 
 #. Text of a map.
 #. German: EINE STIMME SAGT:
@@ -14671,7 +14671,7 @@ msgid ""
 "\n"
 "A FEW TORCHES."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LOUČÍ."
 
@@ -14703,7 +14703,7 @@ msgid ""
 msgstr ""
 "OZVE SE TAJEMNÝ HLAS:\n"
 "\n"
-"\"ZA TĚMITO DVEŘMI VÁS ČEKÁ POSLEDNÍ ZKOUŠKA – ZKOUŠKA ILUZE. ZVOLTE SI SVOU CESTU A DOUFEJTE, ŽE JSTE VYBRALI TU SPRÁVNOU.\""
+"\"ZA TĚMITO DVEŘMI VÁS ČEKÁ POSLEDNÍ ZKOUŠKA - ZKOUŠKA ILUZE. ZVOLTE SI SVOU CESTU A DOUFEJTE, ŽE JSTE VYBRALI TU SPRÁVNOU.\""
 
 #. Text of a map.
 #. German: ALS IHR DAS SKELETT BERÜHRT, BEMERKT IHR, DAß ES NUR EINE ILLUSION IST.
@@ -14856,7 +14856,7 @@ msgstr ""
 #: maptext/136/004
 msgctxt "maptext/136/004"
 msgid "IN THIS CHEST ARE A FEW RODS."
-msgstr "V TÉTO TRUHLĚ SE NACHÁZÍ NĚKOLIK HOLÍ."
+msgstr "V TÉTO TRUHLE SE NACHÁZÍ NĚKOLIK HOLÍ."
 
 #. Text of a map.
 #. German: EIN TEIL DER DECKE IST EINGESTÜRZT UND BLOCKIERT DEN WEG.
@@ -14875,7 +14875,7 @@ msgid ""
 "\n"
 "A KEY."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "KLÍČ."
 
@@ -14903,7 +14903,7 @@ msgid ""
 "\n"
 "A FEW TORCHES."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LOUČÍ."
 
@@ -14912,7 +14912,7 @@ msgstr ""
 #: maptext/136/009
 msgctxt "maptext/136/009"
 msgid "IN THE CHEST YOU FIND A FEW DRIED HERBS."
-msgstr "V TRUHLĚ NAJDETE NĚKOLIK SUŠENÝCH BYLIN."
+msgstr "V TRUHLE NAJDETE NĚKOLIK SUŠENÝCH BYLIN."
 
 #. Text of a map.
 #. German: AUF DEM SOCKEL DER STATUE STEHT:
@@ -14929,7 +14929,7 @@ msgid ""
 msgstr ""
 "NA PODSTAVCI SOCHY JE VYRYTO:\n"
 "\n"
-"\"VĚNOVÁNO ZAKLADATELI CECHU – LANDONISOVI.\""
+"\"VĚNOVÁNO ZAKLADATELI CECHU - LANDONISOVI.\""
 
 #. Text of a map.
 #. German: AN DER WAND HÄNGT EIN SCHILD, AUF DEM IHR LEST:
@@ -15043,7 +15043,7 @@ msgid ""
 "\n"
 "A KEY WITH AN EAGLE'S HEAD AS THE HANDLE."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "KLÍČ S HLAVOU ORLA MÍSTO RUKOJETI."
 
@@ -15131,7 +15131,7 @@ msgid ""
 "OPEN FROM 10 TO 17 HOURS"
 msgstr ""
 "NA DŘEVĚNÉ CEDULI JSOU ZOBRAZENY DVA ZKŘÍŽENÉ KRUMPÁČE. POD NIMI STOJÍ:\n"
-"\"TORBUS – NÁSTROJE A NÁŘADÍ VŠEHO DRUHU.\n"
+"\"TORBUS - NÁSTROJE A NÁŘADÍ VŠEHO DRUHU.\n"
 "OTEVÍRACÍ DOBA OD 10 DO 17 HODIN.\""
 
 #. Text of a map.
@@ -15260,7 +15260,7 @@ msgid ""
 "\n"
 "A FEW TORCHES."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LOUČÍ."
 
@@ -15274,7 +15274,7 @@ msgid ""
 "\n"
 "A ROPE AND A PICKAXE."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "LANO A KRUMPÁČ."
 
@@ -15337,7 +15337,7 @@ msgid ""
 "\n"
 "A FEW OLD TORCHES."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK STARÝCH LOUČÍ."
 
@@ -15365,7 +15365,7 @@ msgid ""
 "\n"
 "GOLD AND A FEW GEMS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "ZLATO A NĚKOLIK DRAHOKAMŮ."
 
@@ -15379,7 +15379,7 @@ msgid ""
 "\n"
 "GOLD AND A COAT OF MAIL ARMOUR."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "ZLATO A KROUŽKOVOU ZBROJ."
 
@@ -15388,7 +15388,7 @@ msgstr ""
 #: maptext/146/004
 msgctxt "maptext/146/004"
 msgid "THERE'S JUST AN OLD KEY IN THIS CHEST."
-msgstr "V TÉHLE TRUHLĚ JE JEN STARÝ KLÍČ."
+msgstr "V TÉHLE TRUHLE JE JEN STARÝ KLÍČ."
 
 #. Text of a map.
 #. German: ALS DU DIE WAND GENAUER UNTERSUCHST, ENTDECKST DU, DAß SIE NUR EINE ILLUSION IST.
@@ -15428,7 +15428,7 @@ msgid ""
 "\n"
 "SOME POTIONS AND MAGIC SCROLLS."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LEKTVARŮ A MAGICKÉ SVITKY."
 
@@ -15463,7 +15463,7 @@ msgid ""
 "\n"
 "A ROD DECORATED WITH RUNES."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "HŮL ZDOBENOU RUNAMI."
 
@@ -15572,7 +15572,7 @@ msgid ""
 "\n"
 "A FEW TORCHES."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "NĚKOLIK LOUČÍ."
 
@@ -15586,7 +15586,7 @@ msgid ""
 "\n"
 "GOLD, A FEW WEAPONS AND SOME ARMOUR."
 msgstr ""
-"V TRUHLĚ NAJDETE:\n"
+"V TRUHLE NAJDETE:\n"
 "\n"
 "ZLATO, NĚKOLIK ZBRANÍ A NĚJAKÉ BRNĚNÍ."
 
@@ -16535,7 +16535,7 @@ msgstr "PODAŘÍ SE TI ZNEŠKODNIT PAST!"
 #: message/032
 msgctxt "message/032"
 msgid "YOU OPEN THE LOCK WITH THE PASS KEY!"
-msgstr "K ODEMKNUTÍ ZÁMKU POUŽIJTE HLAVNÍ KLÍČ!"
+msgstr "S POMOCÍ PAKLÍČE OTEVÍRÁŠ ZÁMEK!"
 
 #. Message LockpickBreaks.
 #. German: DER DIETRICH BRICHT AB!
@@ -16549,7 +16549,7 @@ msgstr "KLÍČ SE V ZÁMKU ULOMÍ!"
 #: message/034
 msgctxt "message/034"
 msgid "DO YOU WANT TO GIVE THE GUILD THE GOLD WHICH IS LYING HERE?"
-msgstr "CHCEŠ DAROVAT CECHU ZLATO, KTERÉ SE TU NACHÁZÍ?"
+msgstr "CHCEŠ ZLATO, KTERÉ TU JEŠTĚ LEŽÍ, CECHU PŘENECHAT?"
 
 # From the Ambermoon translation (Text.amb/Messages/052.txt). Check it and remove the fuzzy flag.
 # Ambermoon German: WIEVIEL GOLD GEBEN?, Amberstar German: WIEVIEL GOLD ABGEBEN? (check if it means the same).
@@ -16579,28 +16579,28 @@ msgstr "TO NEBYLA SPRÁVNÁ ODPOVĚĎ!"
 #: message/038
 msgctxt "message/038"
 msgid "WHAT DO YOU WANT TO SELL TO ME?"
-msgstr "CO MI CHCEŠ PRODAT?"
+msgstr "CO MÁŠ NA PRODEJ?"
 
 #. Message WontBuyThat.
 #. German: DAS KAUFE ICH NICHT!
 #: message/039
 msgctxt "message/039"
 msgid "I WILL NOT BUY THAT!"
-msgstr "TOHLE OD TEBE NEKOUPÍM!"
+msgstr "OD TEBE NEKOUPÍM!"
 
 #. Message OfferForItem.
 #. German: DAFÜR GEBE ICH DIR:
 #: message/040
 msgctxt "message/040"
 msgid "FOR THAT, I WILL GIVE YOU:"
-msgstr "ZA TO TI NABÍZÍM:"
+msgstr "OD TEBE KOUPÍM ZA:"
 
 #. Message HowManyToSell.
 #. German: WIEVIELE VERKAUFEN?
 #: message/041
 msgctxt "message/041"
 msgid "SELL HOW MUCH?"
-msgstr "KOLIK PRODAT?"
+msgstr "KOLIK?"
 
 #. Message Item.
 #. German: GEGENSTAND
@@ -16614,14 +16614,14 @@ msgstr "PŘEDMĚT"
 #: message/043
 msgctxt "message/043"
 msgid "DO YOU WANT TO GIVE THE MERCHANT ITEMS WHICH BELONG TO YOU?"
-msgstr "CHCEŠ OBCHODNÍKOVI NECHAT SVÉ PŘEDMĚTY?"
+msgstr "CHCEŠ OBCHODNÍKOVI DAROVAT SVÉ VĚCI?"
 
 #. Message GiveGoldToMerchant.
 #. German: WILLST DU DAS GOLD, DAS HIER NOCH LIEGT, DEM HÄNDLER SCHENKEN?
 #: message/044
 msgctxt "message/044"
 msgid "DO YOU WANT TO GIVE THE MERCHANT THE GOLD WHICH IS LYING HERE?"
-msgstr "CHCEŠ NECHAT OBCHODNÍKOVI ZLATO, KTERÉ SE TU NACHÁZÍ?"
+msgstr "CHCEŠ NECHAT OBCHODNÍKOVI ZLATO, KTERÉ TU LEŽÍ?"
 
 #. Message HorsesPrice.
 #. German: FÜR DIE PFERDE VERLANGE ICH:
@@ -16663,7 +16663,7 @@ msgstr "PROKLETÉ PŘEDMĚTY ZNIČÍM ZA:"
 #: message/050
 msgctxt "message/050"
 msgid "MY PRICE FOR HEALING IS:"
-msgstr "MOJE CENA ZA LÉČENÍ JE:"
+msgstr "ZA VYLÉČENÍ ŽÁDÁM:"
 
 #. Message LockCannotBeOpened.
 #. German: DAS SCHLOß LÄßT SICH NICHT ÖFFNEN!
@@ -16684,21 +16684,21 @@ msgstr "ZA OTESTOVÁNÍ SI ÚČTUJI:"
 #: message/053
 msgctxt "message/053"
 msgid "MY PRICE FOR A RAFT IS:"
-msgstr "MOJE CENA ZA VOR JE:"
+msgstr "ZA JEDEN RAFT SI ÚČTUJI:"
 
 #. Message RaftReady.
 #. German: DAS FLOß LIEGT VOR DER STADT FÜR EUCH BEREIT!
 #: message/054
 msgctxt "message/054"
 msgid "THE RAFT IS READY FOR YOU AT THE EDGE OF TOWN!"
-msgstr "VOR JE PŘIPRAVEN NA OKRAJI MĚSTA!"
+msgstr "RAFT JE PŘIPRAVEN NA OKRAJI MĚSTA!"
 
 #. Message ShipPrice.
 #. German: FÜR EIN SCHIFF VERLANGE ICH:
 #: message/055
 msgctxt "message/055"
 msgid "MY PRICE FOR A SHIP IS:"
-msgstr "MOJE CENA ZA LOĎ JE:"
+msgstr "ZA LOĎ POŽADUJI:"
 
 #. Message ShipReady.
 #. German: DAS SCHIFF LIEGT AM ANLEGER FÜR EUCH BEREIT!
@@ -16831,14 +16831,14 @@ msgstr "JAKÉ ZBOŽÍ SI CHCETE ZAKOUPIT?"
 #: message/074
 msgctxt "message/074"
 msgid "BUY HOW MUCH?"
-msgstr "KOUPIT KOLIK?"
+msgstr "KOLIK?"
 
 #. Message PriceForItem.
 #. German: DAFÜR VERLANGE ICH:
 #: message/075
 msgctxt "message/075"
 msgid "MY PRICE FOR THIS IS:"
-msgstr "MOJE CENA ZA TO JE:"
+msgstr "ZA TO BUDU CHTÍT ROVNÝCH:"
 
 #. Message NotEnoughGold.
 #. German: DU HAST NICHT GENUG GOLD!
@@ -16873,35 +16873,35 @@ msgstr "BLOKUJE ÚTOK!"
 #: message/080
 msgctxt "message/080"
 msgid "HITS WITH A DAMAGE OF:"
-msgstr "ZÁSAH ZPŮSOBÍ POŠKOZENÍ:"
+msgstr "ZPŮSOBUJE POŠKOZENÍ:"
 
 #. Message AttackHitsButNoDamage.
 #. German: TRIFFT, MACHT ABER KEINEN SCHADEN!
 #: message/081
 msgctxt "message/081"
 msgid "HITS BUT DOES NO DAMAGE!"
-msgstr "ZÁSAH, ALE BEZ POŠKOZENÍ!"
+msgstr "ÚTOČÍ, ALE NEPŮSOBÍ ŽÁDNÉ ŠKODY!"
 
 #. Message AttackHitsButWeaponPowerless.
 #. German: TRIFFT, ABER DIE WAFFE IST MACHTLOS!
 #: message/082
 msgctxt "message/082"
 msgid "HITS, BUT THE WEAPON IS POWERLESS!"
-msgstr "ZÁSAH, ALE ZBRAŇ JE NEÚČINNÁ!"
+msgstr "ÚTOČÍ, ALE ZBRAŇ JE NEÚČINNÁ!"
 
 #. Message SpellCastSucceeds.
 #. German: ZAUBERT, UND DER SPRUCH GELINGT!
 #: message/083
 msgctxt "message/083"
 msgid "USES MAGIC, AND THE SPELL IS SUCCESSFUL!"
-msgstr "POUŽÍVÁ MAGII, KOUZLO SE POVEDLO!"
+msgstr "ÚSPĚŠNĚ SESÍLÁ KOUZLO!"
 
 #. Message SpellCastFails.
 #. German: ZAUBERT, DOCH DER SPRUCH MISSLINGT!
 #: message/084
 msgctxt "message/084"
 msgid "USES MAGIC, BUT THE SPELL IS UNSUCCESSFUL!"
-msgstr "POUŽÍVÁ MAGII, KOUZLO VŠAK SELŽE!"
+msgstr "SESÍLÁ KOUZLO, ALE BEZ ÚČINKU!"
 
 #. Message DefenderParries.
 #. German: PARIERT DEN ANGRIFF.
@@ -16915,7 +16915,7 @@ msgstr "BLOKUJE ÚTOK."
 #: message/086
 msgctxt "message/086"
 msgid "FAILS TO PARRY!"
-msgstr "NEVYKRYJE ÚTOK!"
+msgstr "NEVYKRYL ÚTOK!"
 
 #. Message ShandraRescue.
 #. German: LANGSAM VERBLAßT DAS BLAUE GLÜHEN UM EUCH, UND IHR SEHT DIE KRAFTLOSE GESTALT VON SHANDRA. MIT SCHWACHER STIMME FÄNGT ER AN ZU SPRECHEN:
@@ -16956,7 +16956,7 @@ msgstr "MĚLI BYSTE SI S SEBOU VZÍT TYTO PŘEDMĚTY:"
 #: message/091
 msgctxt "message/091"
 msgid "CASTS THE SPELL:"
-msgstr "SEŠLE KOUZLO:"
+msgstr "SESÍLÁ KOUZLO:"
 
 #. Message EachMemberReceives.
 #. German: JEDES ANWESENDE GRUPPENMITGLIED ERHÄLT:
@@ -16984,14 +16984,14 @@ msgstr "MOJE CENA ZA JÍDLO JE:"
 #: message/095
 msgctxt "message/095"
 msgid "NEEDS FOR THE NEXT LEVEL:"
-msgstr "ZKUŠENOSTI PRO DALŠÍ ÚROVEŇ:"
+msgstr "POTŘEBUJE NA DALŠÍ ÚROVEŇ JEŠTĚ:"
 
 #. Message WhichAbilitiesToTrain.
 #. German: WELCHE FÄHIGKEITEN SOLLEN TRAINIERT WERDEN?
 #: message/096
 msgctxt "message/096"
 msgid "WHICH SKILLS SHOULD BE TRAINED?"
-msgstr "KTERÉ DOVEDNOSTI TRÉNOVAT?"
+msgstr "JAKÉ DOVEDNOSTI TRÉNOVAT?"
 
 #. Message HasLevel.
 #. German: HAT STUFE
@@ -17656,7 +17656,7 @@ msgstr "KTERÉHO ČLENA DRUŽINY CHCEŠ OMLADIT?"
 #: message/190
 msgctxt "message/190"
 msgid "DO YOU REALLY WANT TO EXIT FROM THE PROGRAM?"
-msgstr "OPRAVDU CHCEŠ UKONČIT PROGRAM?"
+msgstr "OPRAVDU CHCEŠ UKONČIT HRU?"
 
 # From the Ambermoon translation (Text.amb/Messages/104.txt). Check it and remove the fuzzy flag.
 # Ambermoon German: SELBSTGESPRÄCHE SIND KEIN GUTES ZEICHEN GEISTIGER STABILITÄT!, Amberstar German: SELBSTGESPRÄCHE SIND EIN ZEICHEN VON VERRÜCKTHEIT! (check if it means the same).
@@ -17770,7 +17770,7 @@ msgstr "NA KOHO ZAÚTOČIT?"
 #: message/204
 msgctxt "message/204"
 msgid "HITS"
-msgstr "ÚTOČÍ"
+msgstr "ÚTOČÍ!"
 
 #. Message With.
 #. German: MIT
@@ -17791,14 +17791,14 @@ msgstr "SE PŘESOUVÁ."
 #: message/207
 msgctxt "message/207"
 msgid "FLEES SUCCESSFULLY."
-msgstr "ÚSPĚŠNĚ UPRCHNE."
+msgstr "ÚSPĚŠNĚ PRCHÁ."
 
 #. Message FailsToFlee.
 #. German: SCHAFFT DIE FLUCHT NICHT.
 #: message/208
 msgctxt "message/208"
 msgid "FAILS TO FLEE."
-msgstr "NEPODAŘÍ SE MU UPRCHNOUT."
+msgstr "NEMŮŽE UPRCHNOUT."
 
 #. Message StandsStill.
 #. German: HÄLT DIE STELLUNG.
@@ -17826,14 +17826,14 @@ msgstr "BŽ."
 #: message/212
 msgctxt "message/212"
 msgid "CASTS A SPELL!"
-msgstr "VYVOLÁVÁ KOUZLO!"
+msgstr "SESÍLÁ KOUZLO!"
 
 #. Message OpponentsAreClosingIn.
 #. German: DIE GEGNER RÜCKEN AUF!
 #: message/213
 msgctxt "message/213"
 msgid "THE OPPONENTS ARE CLOSING IN!"
-msgstr "PROTIVNÍCI SE STAHUJÍ!"
+msgstr "PROTIVNÍCI SE BLÍŽÍ!"
 
 #. Message ResistsTheSpell.
 #. German: WEHRT DEN ZAUBER AB!
@@ -17847,7 +17847,7 @@ msgstr "ODOLÁVÁ MAGII!"
 #: message/215
 msgctxt "message/215"
 msgid "IS IMMUNE TO THE SPELL."
-msgstr "JE IMUNNÍ VŮČI KOUZLU."
+msgstr "JE VŮČI KOUZLU IMUNNÍ."
 
 #. Message IsDefenselessAgainstTheSpell.
 #. German: IST WEHRLOS GEGEN DEN SPRUCH.
@@ -17889,7 +17889,7 @@ msgstr "TRPÍ NEMOCÍ."
 #: message/221
 msgctxt "message/221"
 msgid "AGES RAPIDLY."
-msgstr "RYCHLE STÁRNE."
+msgstr "TRPÍ STÁRNUTÍM."
 
 #. Message IsIrritated.
 #. German: IST IRRITIERT.
@@ -17966,7 +17966,7 @@ msgstr "{01}{08}TĚLO{01}{0F}"
 #: ui/Mind
 msgctxt "ui/Mind"
 msgid "{01}{08}MIND{01}{0F}"
-msgstr "{01}{08}VŮLE{01}{0F}"
+msgstr "{01}{08}MYSL{01}{0F}"
 
 #. Text of the user interface. Keep the codes like {01} (colors) and use the same length: the spaces are used for the layout and the values.
 #. German: {01}{0F}{02}{02}GEWICHT
@@ -18183,7 +18183,7 @@ msgstr " GR"
 #: ui/LPMax
 msgctxt "ui/LPMax"
 msgid "LP-MAX:"
-msgstr "BZ-MAX:"
+msgstr "BŽ-MAX:"
 
 #. Text of the user interface. Keep the codes like {01} (colors) and use the same length: the spaces are used for the layout and the values.
 #. German: PP-MAX:
@@ -18192,19 +18192,21 @@ msgctxt "ui/SPMax"
 msgid "PP-MAX:"
 msgstr "BM-MAX:"
 
+# Magický bonus útoku (zbraně)
 #. Text of the user interface. Keep the codes like {01} (colors) and use the same length: the spaces are used for the layout and the values.
 #. German:  M-B-W:
 #: ui/MBW
 msgctxt "ui/MBW"
 msgid " M-B-W:"
-msgstr " Ú-M-U:"
+msgstr " M-B-Ú:"
 
+# Magický bonus obrany (zbroje)
 #. Text of the user interface. Keep the codes like {01} (colors) and use the same length: the spaces are used for the layout and the values.
 #. German:  M-B-A:
 #: ui/MBA
 msgctxt "ui/MBA"
 msgid " M-B-A:"
-msgstr " Ú-M-O:"
+msgstr " M-B-O:"
 
 #. Text of the user interface. Keep the codes like {01} (colors) and use the same length: the spaces are used for the layout and the values.
 #. German:  :
@@ -18255,7 +18257,7 @@ msgstr "BRATR HIRONYMUS - LÉČITEL -"
 #: place/002
 msgctxt "name/place"
 msgid "HORSE MERCHANT OF TWINLAKE"
-msgstr "OBCHODNÍK S KOŇMI Z TWINLAKE"
+msgstr "PRODEJCE KONÍ - TWINLAKE"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18263,7 +18265,7 @@ msgstr "OBCHODNÍK S KOŇMI Z TWINLAKE"
 #: place/003
 msgctxt "name/place"
 msgid "THE SAGE OF TWINLAKE"
-msgstr "MUDRC Z TWINLAKE"
+msgstr "MUDRC - TWINLAKE"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18287,7 +18289,7 @@ msgstr "IDLA - POTRAVINY"
 #: place/006
 msgctxt "name/place"
 msgid "GUILD OF WARRIORS"
-msgstr "CECH VÁLEČNÍKŮ"
+msgstr "CECH BOJOVNÍKŮ"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18311,7 +18313,7 @@ msgstr "PENZION - TWINLAKE"
 #: place/009
 msgctxt "name/place"
 msgid "MERCHANT OF TWINLAKE"
-msgstr "OBCHODNÍK Z TWINLAKE"
+msgstr "OBCHODNÍK - TWINLAKE"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18343,7 +18345,7 @@ msgstr "CHRÁM BALY"
 #: place/013
 msgctxt "name/place"
 msgid "EWER FOOD"
-msgstr "EWER -POTRAVINY"
+msgstr "EWER - POTRAVINY"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18351,7 +18353,7 @@ msgstr "EWER -POTRAVINY"
 #: place/014
 msgctxt "name/place"
 msgid "MERCHANT OF CRYSTAL"
-msgstr "OBCHODNÍK V KRYSTALU"
+msgstr "OBCHODNÍK - KRYSTAL"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18447,7 +18449,7 @@ msgstr "KNIHOVNA MNICHŮ"
 #: place/026
 msgctxt "name/place"
 msgid "POOC - FOODSTORAGE"
-msgstr "POOC – SKLAD POTRAVIN"
+msgstr "POOC - SKLAD POTRAVIN"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18495,7 +18497,7 @@ msgstr "KNIHOVNA HRANIČÁŘŮ"
 #: place/032
 msgctxt "name/place"
 msgid "LENDIS - HERBSHOP"
-msgstr "LENDIS – BYLINKÁŘSTVÍ"
+msgstr "LENDIS - BYLINKÁŘSTVÍ"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18503,7 +18505,7 @@ msgstr "LENDIS – BYLINKÁŘSTVÍ"
 #: place/033
 msgctxt "name/place"
 msgid "TOLEIS - POTIONS"
-msgstr "TOLEIS – LEKTVARY"
+msgstr "TOLEIS - LEKTVARY"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -18535,7 +18537,7 @@ msgstr "PENZION - ILLIEN"
 #: place/037
 msgctxt "name/place"
 msgid "MELANORS - FOODSHOP"
-msgstr "MELANORS – POTRAVINY"
+msgstr "MELANORS - POTRAVINY"
 
 #. Name of a place (shop, inn, guild, ...).
 #. Max. 30 characters.
@@ -19031,4 +19033,4 @@ msgstr "KOUZLO NEMÁ NA {0} ŽÁDNÝ ÚČINEK."
 #: program/LootLeftBehind
 msgctxt "program/LootLeftBehind"
 msgid "SOME THINGS ARE LEFT. LEAVE ANYWAY?"
-msgstr "NĚCO JEŠTĚ ZBÝVÁ. PŘESTO ODEJÍT?"
+msgstr "JEŠTĚ NĚCO ZŮSTALO. PŘESTO ODEJÍT?"
